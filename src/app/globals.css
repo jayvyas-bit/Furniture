@@ -319,7 +319,8 @@ body,
 :root[data-theme="dark"] .art-wrap::before { opacity: 1; }
 :root[data-theme="dark"] .art-shadow { filter: brightness(0); opacity: 0.85; }
 :root[data-theme="dark"] .art-wrap > img:not(.art-shadow) { filter: brightness(0.9) contrast(1.03); }
-img[alt*="room"], img[alt*="situ"], img.tile-room { transition: filter 0.9s ease, transform 0.7s ease; }
+/* Tailwind v4 zooms with the `scale` property, so it has to be transitioned here too or hover snaps. */
+img[alt*="room"], img[alt*="situ"], img.tile-room { transition: filter 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), scale 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 :root[data-theme="dark"] img[alt*="room"],
 :root[data-theme="dark"] img[alt*="situ"],
 :root[data-theme="dark"] img.tile-room { filter: brightness(0.62) saturate(0.85) sepia(0.18); }
@@ -402,10 +403,10 @@ img[alt*="situ"], img[alt*="styled room"] { will-change: transform; }
    Old page eases out, new page rises in a beat later. Header stays put. */
 :root { --ease-lux: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition { pointer-events: none; }
-::view-transition-old(.page-swap) { animation: 260ms ease-in both pt-out; }
-::view-transition-new(.page-swap) { animation: 700ms var(--ease-lux) 180ms both pt-in; }
-@keyframes pt-out { to { opacity: 0; transform: translateY(-0.5rem); filter: blur(3px); } }
-@keyframes pt-in { from { opacity: 0; transform: translateY(1.25rem); filter: blur(3px); } }
+@keyframes shutter-label-in { from { opacity: 0; transform: translateY(0.5rem); } }
+@keyframes shutter-label-out { to { opacity: 0; } }
+@keyframes shutter-down { from { transform: translateY(-101%); } to { transform: translateY(0); } }
+@keyframes shutter-up { from { transform: translateY(0); } to { transform: translateY(-101%); } }
 
 ::view-transition-group(site-logo), ::view-transition-group(site-menu) { animation: none; z-index: 100; }
 ::view-transition-old(site-logo), ::view-transition-old(site-menu) { display: none; }

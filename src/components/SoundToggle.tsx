@@ -3,9 +3,9 @@
 import { useSyncExternalStore } from "react";
 import { getSoundOn, playSound, setSoundOn, subscribeSound } from "@/lib/sound";
 
-// Opt-in sound switch. Sits beside the lights toggle in the menu.
+// One switch for all sound: interface sounds and background music. On by default.
 export function SoundToggle() {
-  const on = useSyncExternalStore(subscribeSound, getSoundOn, () => false);
+  const on = useSyncExternalStore(subscribeSound, getSoundOn, () => true);
 
   return (
     <button

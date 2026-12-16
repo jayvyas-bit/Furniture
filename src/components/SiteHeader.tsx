@@ -7,7 +7,6 @@ import { BRAND } from "@/lib/data";
 import { NAV } from "@/lib/nav";
 import { ThemeToggle } from "./ThemeToggle";
 import { SoundToggle } from "./SoundToggle";
-import { MusicToggle } from "./MusicToggle";
 import { playSound } from "@/lib/sound";
 
 // Same top bar as the collections page: big logo top-left, black square menu
@@ -115,9 +114,6 @@ export function SiteHeader() {
               </li>
               <li style={{ animation: "menu-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 275ms backwards" }}>
                 <SoundToggle />
-              </li>
-              <li style={{ animation: "menu-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 330ms backwards" }}>
-                <MusicToggle />
               </li>
             </ul>
           )}

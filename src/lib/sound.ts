@@ -7,10 +7,10 @@
 export type SoundName = "knock" | "open" | "close" | "sent" | "tap" | "switch" | "hover" | "page";
 
 const KEY = "sound";
-const MUSIC_KEY = "music";
 const listeners = new Set<() => void>();
-let enabled = false;
-let musicEnabled = false;
+// On by default. One switch controls both the interface sounds and the music.
+let enabled = true;
+let musicEnabled = true;
 let loaded = false;
 let ctx: AudioContext | null = null;
 
@@ -18,8 +18,8 @@ function load() {
   if (loaded || typeof window === "undefined") return;
   loaded = true;
   try {
-    enabled = localStorage.getItem(KEY) === "on";
-    musicEnabled = localStorage.getItem(MUSIC_KEY) === "on";
+    enabled = localStorage.getItem(KEY) !== "off";
+    musicEnabled = enabled;
   } catch {}
 }
 
@@ -36,10 +36,13 @@ export function getSoundOn() {
 export function setSoundOn(on: boolean) {
   load();
   enabled = on;
+  musicEnabled = on;
   try {
     localStorage.setItem(KEY, on ? "on" : "off");
   } catch {}
   listeners.forEach((l) => l());
+  if (on) startMusic();
+  else stopMusic();
 }
 
 function audio() {
@@ -173,17 +176,6 @@ export function playSound(name: SoundName) {
 export function getMusicOn() {
   load();
   return musicEnabled;
-}
-
-export function setMusicOn(on: boolean) {
-  load();
-  musicEnabled = on;
-  try {
-    localStorage.setItem(MUSIC_KEY, on ? "on" : "off");
-  } catch {}
-  listeners.forEach((l) => l());
-  if (on) startMusic();
-  else stopMusic();
 }
 
 // Notes in Hz. Four soft chords around D major.

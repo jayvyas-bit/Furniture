@@ -99,10 +99,10 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="mt-24 overflow-hidden border-t border-line"
+      className="mt-16 overflow-hidden border-t border-line md:mt-24"
       style={{ background: "color-mix(in srgb, var(--ink) 6%, var(--paper))" }}
     >
-      <div className="grid gap-10 px-5 pt-10 pb-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] lg:gap-[3rem] lg:px-[1.25rem] lg:pt-[3rem]">
+      <div className="grid gap-6 px-5 pt-8 pb-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] lg:gap-[3rem] lg:px-[1.25rem] lg:pt-[3rem]">
         {/* Monogram slab */}
         <div className="flex flex-row items-end gap-6 lg:min-h-[58rem] lg:flex-col lg:items-start lg:justify-end">
           <Monogram className="sd-rise h-40 w-auto text-ink md:h-64 lg:h-[50rem] lg:w-full" />
@@ -118,9 +118,9 @@ export function SiteFooter() {
           </div>
 
           {/* Row 2: addresses */}
-          <div className="relative grid gap-8 py-10 sm:grid-cols-3 lg:px-[8%] lg:py-[4.5rem]">
+          <div className="relative grid grid-cols-2 gap-x-6 gap-y-7 py-8 sm:grid-cols-3 sm:gap-8 sm:py-10 lg:px-[8%] lg:py-[4.5rem]">
             <span aria-hidden className="sd-line absolute inset-x-0 bottom-0 h-px bg-ink" />
-            <address className="sd-rise not-italic">
+            <address className="sd-rise col-span-2 not-italic sm:col-span-1">
               <h2 className="mb-3 text-[19px] font-normal leading-tight lg:text-[1.6rem]">Atelier</h2>
               <p className="text-[15px] leading-relaxed">
                 12 Placeholder Lane
@@ -155,14 +155,14 @@ export function SiteFooter() {
           </div>
 
           {/* Row 3: navigation */}
-          <div className="relative grid gap-8 pt-10 lg:min-h-[17rem] lg:grid-cols-[1fr_auto] lg:px-[8%]">
+          <div className="relative grid gap-6 pt-8 sm:gap-8 sm:pt-10 lg:min-h-[17rem] lg:grid-cols-[1fr_auto] lg:px-[8%]">
             <span aria-hidden className="sd-line absolute inset-x-0 bottom-0 h-px bg-ink" />
-            <div className="flex flex-col gap-10 pb-2 sm:flex-row sm:gap-16 lg:pb-[2.5rem]">
+            <div className="flex flex-col gap-6 pb-2 sm:flex-row sm:gap-16 lg:pb-[2.5rem]">
               <nav aria-label="Footer" className="sd-rise">
-                <ul>
+                <ul className="flex flex-wrap gap-x-6 sm:block">
                   {NAV.map((n) => (
                     <li key={n.href}>
-                      <Link href={n.href} className="focus-ring -mx-2 inline-flex min-h-[44px] items-center px-2 text-[1.6rem] leading-tight hover:underline underline-offset-4 lg:min-h-0 lg:py-1.5">
+                      <Link href={n.href} className="focus-ring -mx-2 inline-flex min-h-[44px] items-center px-2 text-[1.4rem] leading-tight hover:underline sm:text-[1.6rem] underline-offset-4 lg:min-h-0 lg:py-1.5">
                         {n.label}
                       </Link>
                     </li>
@@ -186,14 +186,14 @@ export function SiteFooter() {
                 </ul>
               </div>
             </div>
-            <div className="flex h-36 items-end justify-end gap-8 text-ink md:h-44 lg:h-full lg:min-h-[11rem]">
+            <div className="-mt-4 flex h-24 items-end justify-end gap-8 sm:mt-0 sm:h-36 text-ink md:h-44 lg:h-full lg:min-h-[11rem]">
               <Vase className="sd-rise hidden h-[55%] w-auto sm:block" />
               <SideTable style={{ ["--i" as string]: 1 }} className="sd-rise h-[78%] w-auto" />
             </div>
           </div>
 
           {/* Row 4: base */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-8 text-[13px]">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-6 text-[13px] sm:pt-8">
             <div className="flex items-center gap-1">
               <a href="mailto:hello@example.com" aria-label="Email" className="focus-ring flex size-11 items-center justify-center rounded-full">
                 <span className="flex size-8 items-center justify-center rounded-full bg-ink text-paper">

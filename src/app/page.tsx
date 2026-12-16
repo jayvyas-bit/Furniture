@@ -17,11 +17,18 @@ const COLLECTION_PIECE: Record<string, { slug: string; focus: string }> = {
   "walnut-studio": { slug: "arden-dining-table", focus: "50% 38%" },
 };
 
-// Close crops of the existing room photographs: the material, up close.
-const CRAFT: { slug: string; focus: string; zoom: string; name: string; text: string }[] = [
-  { slug: "kora-sideboard", focus: "50% 58%", zoom: "scale-[2.6]", name: "Solid walnut", text: "Quarter-sawn and matched by eye, so the grain runs across every door." },
-  { slug: "dune-coffee-table", focus: "68% 50%", zoom: "scale-[2.6]", name: "Honed travertine", text: "Set flush into the walnut by hand, then finished until the join disappears." },
-  { slug: "halden-sectional", focus: "30% 52%", zoom: "scale-[2.6]", name: "Heavy linen", text: "Woven for weight, cut to the frame and stitched in our own workshop." },
+const FACTS: [string, string][] = [
+  ["Made to order", "Every piece, by hand"],
+  ["10 to 14 weeks", "From drawing to delivery"],
+  ["Three materials", "Walnut, stone and linen"],
+  ["Placed in your home", "Delivered and set by us"],
+];
+
+// The three materials, shown in the room photographs at their natural ratio.
+const CRAFT: { slug: string; name: string; text: string }[] = [
+  { slug: "kora-sideboard", name: "Solid walnut", text: "Quarter-sawn and matched by eye, so the grain runs across every door." },
+  { slug: "dune-coffee-table", name: "Honed travertine", text: "Set flush into the walnut by hand, then finished until the join disappears." },
+  { slug: "halden-sectional", name: "Heavy linen", text: "Woven for weight, cut to the frame and stitched in our own workshop." },
 ];
 
 function Photo({ p, className = "" }: { p: Product; className?: string }) {
@@ -46,12 +53,12 @@ export default function Home() {
         <div className="flex flex-col justify-between gap-12 lg:pb-2">
           <div>
             <p className="label text-muted">({BRAND.tagline})</p>
-            <h1 className="display mt-6 text-[clamp(52px,8.4vw,10.5rem)] leading-[0.92]">
-              <span className="reveal-line">
-                <span>Furniture</span>
+            <h1 className="display mt-6 text-[clamp(30px,9vw,48px)] leading-[0.95] md:text-[clamp(52px,8.4vw,10.5rem)] md:leading-[0.92]">
+              <span className="reveal-line max-md:!inline-block max-md:!pr-[0.25em]">
+                <span className="max-md:!inline-block">Furniture</span>
               </span>
-              <span className="reveal-line">
-                <span style={{ ["--d" as string]: "120ms" }}>made for</span>
+              <span className="reveal-line max-md:!inline-block">
+                <span className="max-md:!inline-block" style={{ ["--d" as string]: "120ms" }}>made for</span>
               </span>
               <span className="reveal-line">
                 <span style={{ ["--d" as string]: "240ms" }}>
@@ -60,11 +67,11 @@ export default function Home() {
               </span>
             </h1>
           </div>
-          <div className="flex max-w-md flex-col gap-8">
+          <div className="flex flex-col gap-8">
             <p className="text-[17px] text-muted">
-              Calm, sculptural pieces in solid walnut, honed stone and heavy
-              linen. Each one is made to order and adjusted to the room it is
-              going to.
+              <span className="md:block md:whitespace-nowrap">Calm, sculptural pieces in solid walnut, honed stone </span>
+              <span className="md:block md:whitespace-nowrap">and heavy linen. Each one is made to order and </span>
+              <span className="md:block md:whitespace-nowrap">adjusted to the room it is going to.</span>
             </p>
             <div>
               <Link
@@ -80,9 +87,9 @@ export default function Home() {
         <Link
           href={`/products/${hero.slug}`}
           aria-label={`${hero.name}, ${hero.materials.join(" and ")}`}
-          className="focus-ring group relative block aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 hover:border-ink lg:aspect-auto"
+          className="focus-ring group relative isolate block aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 hover:border-ink lg:aspect-auto"
         >
-          <Photo p={hero} className="transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.03]" />
+          <Photo p={hero} className="transform-gpu [backface-visibility:hidden] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.03]" />
           <span className="absolute bottom-4 left-4 text-[13px] text-white">
             <span className="rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-sm">
               <span className="text-[#e8c9a0]">(New)</span> {hero.name}
@@ -94,13 +101,9 @@ export default function Home() {
       {/* Facts: quiet and factual */}
       <section className="mt-20 md:mt-[7rem]">
         <ul className="sd-rise grid grid-cols-2 gap-y-8 border-t border-line pt-8 md:grid-cols-4 md:gap-[1.25rem]">
-          {[
-            ["Made to order", "Every piece, by hand"],
-            ["10 to 14 weeks", "From drawing to delivery"],
-            ["Three materials", "Walnut, stone and linen"],
-            ["Placed in your home", "Delivered and set by us"],
-          ].map(([a, b]) => (
+          {FACTS.map(([a, b], i) => (
             <li key={a}>
+              <p className="label mb-10 text-muted md:mb-[3.5rem]">(0{i + 1})</p>
               <p className="display text-[clamp(22px,2.2vw,2.6rem)]">{a}</p>
               <p className="label mt-2 text-muted">({b})</p>
             </li>
@@ -120,8 +123,8 @@ export default function Home() {
             return (
               <li key={slug} className={`sd-rise ${offset}`} style={{ ["--i" as string]: i }}>
                 <Link href={`/products/${p.slug}`} className="focus-ring group block">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
-                    <Photo p={p} className="transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.03]" />
+                  <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
+                    <Photo p={p} className="transform-gpu [backface-visibility:hidden] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.03]" />
                   </div>
                   <div className="mt-3 flex items-baseline justify-between gap-4 text-[18px] leading-[1.4]">
                     <h2 className="font-light tracking-[-0.03em]">{p.name}</h2>
@@ -145,14 +148,13 @@ export default function Home() {
             const p = bySlug(c.slug);
             return (
               <li key={c.name} className="sd-rise" style={{ ["--i" as string]: i }}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[9px] border border-line md:aspect-square">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[9px] border border-line">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.room!}
                     alt={`${c.name}, close up`}
                     loading="lazy"
-                    style={{ objectPosition: c.focus }}
-                    className={`absolute inset-0 h-full w-full ${c.zoom} object-cover`}
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
                 <h3 className="mt-4 text-[22px] font-light tracking-[-0.03em]">{c.name}</h3>
@@ -173,14 +175,14 @@ export default function Home() {
             return (
               <li key={c.slug} className="sd-rise" style={{ ["--i" as string]: i }}>
                 <Link href={`/collections?collection=${c.slug}`} className="focus-ring group block">
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
+                  <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={p.room!}
                       alt={`${c.name}: ${p.name}`}
                       loading="lazy"
                       style={{ objectPosition: pick.focus }}
-                      className="absolute inset-0 h-full w-full scale-[1.5] object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.58]"
+                      className="absolute inset-0 h-full w-full object-cover transform-gpu [backface-visibility:hidden] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.04]"
                     />
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-6">

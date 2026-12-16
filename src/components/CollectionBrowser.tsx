@@ -643,8 +643,8 @@ export function CollectionBrowser({
           <Pill
             large
             icon={<ViewDots rest={view === "explore" ? "scatter" : "grid"} />}
-            label={view === "explore" ? "grid view" : "experience view"}
-            alt={view === "explore" ? "experience view" : "grid view"}
+            label={view === "explore" ? "experience view" : "grid view"}
+            alt={view === "explore" ? "grid view" : "experience view"}
             roll
             sizer="experience view"
             open

@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CursorLight } from "@/components/CursorLight";
 import { Magnetic } from "@/components/Magnetic";
+import { PageShutter } from "@/components/PageShutter";
 import { SoundEvents } from "@/components/SoundEvents";
 import "./globals.css";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CursorLight />
         <Magnetic />
         <SoundEvents />
+        <PageShutter />
       </body>
     </html>
   );
