@@ -19,6 +19,7 @@ export function SiteHeader() {
     <>
       <Link
         href="/"
+        style={{ viewTransitionName: "site-logo" }}
         className="focus-ring fixed left-5 top-5 z-[60] text-[26px] font-normal leading-none tracking-[-0.04em] md:left-[1.25rem] md:top-[2.3rem] md:text-[2.6rem]"
       >
         {BRAND.name}
@@ -31,7 +32,7 @@ export function SiteHeader() {
           aria-hidden
         />
       )}
-      <div className="fixed right-5 top-[15px] z-[60] md:right-[1.25rem] md:top-[1.93rem]">
+      <div style={{ viewTransitionName: "site-menu" }} className="fixed right-5 top-[15px] z-[60] md:right-[1.25rem] md:top-[1.93rem]">
         <nav
           aria-label="Primary"
           className="flex flex-row-reverse items-start gap-[3px] md:gap-[0.25rem]"

@@ -370,8 +370,6 @@ img.tile-room { opacity: 0; transition: opacity 0.7s ease, transform 1.2s cubic-
   html { scroll-behavior: smooth; }
   .magnetic { transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), scale 0.3s ease, opacity 0.3s ease, background-color 0.5s, border-color 0.5s; }
   .magnetic:active { scale: 0.97; }
-  .page-in { animation: page-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  @keyframes page-in { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
 
   @supports (animation-timeline: view()) {
     @keyframes sd-rise { from { opacity: 0; transform: translateY(2.5rem); } to { opacity: 1; transform: none; } }
@@ -397,3 +395,22 @@ img.tile-room { opacity: 0; transition: opacity 0.7s ease, transform 1.2s cubic-
 .scroll-bar { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--bronze); transform-origin: left; transform: scaleX(0); z-index: 70; pointer-events: none; }
 @supports not (animation-timeline: scroll()) { .scroll-bar { display: none; } }
 @media (prefers-reduced-motion: reduce) { .scroll-bar { display: none; } }
+
+/* ---------- Page transitions (React <ViewTransition>) ----------
+   Old page eases out, new page rises in a beat later. Header stays put. */
+:root { --ease-lux: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition { pointer-events: none; }
+::view-transition-old(.page-swap) { animation: 260ms ease-in both pt-out; }
+::view-transition-new(.page-swap) { animation: 700ms var(--ease-lux) 180ms both pt-in; }
+@keyframes pt-out { to { opacity: 0; transform: translateY(-0.5rem); filter: blur(3px); } }
+@keyframes pt-in { from { opacity: 0; transform: translateY(1.25rem); filter: blur(3px); } }
+
+::view-transition-group(site-logo), ::view-transition-group(site-menu) { animation: none; z-index: 100; }
+::view-transition-old(site-logo), ::view-transition-old(site-menu) { display: none; }
+::view-transition-new(site-logo), ::view-transition-new(site-menu) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) {
+    animation-duration: 0s !important; animation-delay: 0s !important;
+  }
+}
