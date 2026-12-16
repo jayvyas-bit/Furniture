@@ -1,7 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BRAND } from "@/lib/data";
 import { Words } from "@/components/Words";
 import { AboutHero } from "@/components/AboutHero";
 
@@ -63,20 +62,8 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <div className="px-5 md:px-[1.25rem]">
-        {/* Intro */}
-        <section id="about-intro" className="mt-20 grid scroll-mt-24 gap-10 md:mt-[8rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
-          <p className="label text-muted">(The atelier)</p>
-          <div className="lg:px-[3rem]">
-            <p className="max-w-md text-[17px] text-muted">
-              {BRAND.name} is a small atelier making furniture and decor to
-              order. We design calm, sculptural pieces in solid wood, stone and
-              linen, and adjust each one to the home it is going to.
-            </p>
-          </div>
-        </section>
-
         {/* Principles */}
-        <section className="mt-16 md:mt-[6rem]">
+        <section id="about-intro" className="mt-20 scroll-mt-24 md:mt-[8rem]">
           <h2 className="sd-rise display sd-words max-w-[22ch] text-[clamp(30px,4.2vw,5.4rem)] leading-[1.02]">
             <Words text="We believe a home is calmer with fewer, better things." />
           </h2>
@@ -184,7 +171,7 @@ export default function AboutPage() {
         <section className="mt-24 pb-8 md:mt-[9rem]">
           <p className="label text-muted">(Contact)</p>
           <h2 className="display mt-6 max-w-[16ch] text-[clamp(44px,8vw,9rem)]">
-            Let’s talk about your home.
+            Let’s talk about <span className="serif">your</span> home.
           </h2>
           <Link
             href="/contact"
