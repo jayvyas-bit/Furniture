@@ -91,7 +91,8 @@ function Monogram({ className }: { className?: string }) {
   );
 }
 
-const link = "focus-ring -mx-2 inline-flex min-h-11 items-center px-2 hover:underline underline-offset-4";
+const link = "focus-ring -mx-2 inline-flex min-h-[44px] items-center whitespace-nowrap px-2 hover:underline underline-offset-4 lg:min-h-0 lg:py-1.5";
+const textLink = "focus-ring -mx-2 inline-flex min-h-[44px] items-center px-2 underline decoration-ink/40 underline-offset-4 hover:decoration-ink lg:min-h-0 lg:py-1.5";
 
 export function SiteFooter() {
   const featured = PRODUCTS.slice(0, 6);
@@ -101,36 +102,36 @@ export function SiteFooter() {
       className="mt-24 overflow-hidden border-t border-line"
       style={{ background: "color-mix(in srgb, var(--ink) 6%, var(--paper))" }}
     >
-      <div className="grid gap-10 px-5 pt-10 pb-8 md:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] md:gap-[3rem] md:px-[1.25rem] md:pt-[3rem]">
+      <div className="grid gap-10 px-5 pt-10 pb-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] lg:gap-[3rem] lg:px-[1.25rem] lg:pt-[3rem]">
         {/* Monogram slab */}
-        <div className="flex flex-row items-end gap-6 md:min-h-[58rem] md:flex-col md:items-start md:justify-end">
-          <Monogram className="h-40 w-auto text-ink md:h-[50rem] md:w-full" />
+        <div className="flex flex-row items-end gap-6 lg:min-h-[58rem] lg:flex-col lg:items-start lg:justify-end">
+          <Monogram className="h-40 w-auto text-ink md:h-64 lg:h-[50rem] lg:w-full" />
         </div>
 
         <div className="min-w-0">
           {/* Row 1: showroom skyline */}
-          <div className="relative flex h-40 items-end justify-between border-b border-ink px-[4%] text-ink md:h-[15rem]">
+          <div className="relative flex h-40 items-end justify-between border-b border-ink px-[4%] text-ink md:h-56 lg:h-[15rem]">
             <Sofa className="h-[60%] w-auto" />
             <FloorLamp className="h-[92%] w-auto" />
             <LoungeChair className="hidden h-[72%] w-auto sm:block" />
           </div>
 
           {/* Row 2: addresses */}
-          <div className="relative grid gap-8 border-b border-ink py-10 sm:grid-cols-3 md:px-[8%] md:py-[4.5rem]">
+          <div className="relative grid gap-8 border-b border-ink py-10 sm:grid-cols-3 lg:px-[8%] lg:py-[4.5rem]">
             <address className="not-italic">
-              <h2 className="mb-3 text-[1.35rem] font-normal leading-tight">Atelier</h2>
+              <h2 className="mb-3 text-[19px] font-normal leading-tight lg:text-[1.6rem]">Atelier</h2>
               <p className="text-[15px] leading-relaxed">
                 12 Placeholder Lane
                 <br />
                 Your City
                 <br />
-                <a href="mailto:hello@example.com" className="hover:underline underline-offset-4">hello@example.com</a>
+                <a href="mailto:hello@example.com" className={textLink}>hello@example.com</a>
                 <br />
                 +00 000 000 000
               </p>
             </address>
             <div>
-              <h2 className="mb-3 text-[1.35rem] font-normal leading-tight">Workshop</h2>
+              <h2 className="mb-3 text-[19px] font-normal leading-tight lg:text-[1.6rem]">Workshop</h2>
               <p className="text-[15px] leading-relaxed">
                 Made to order, by hand.
                 <br />
@@ -140,25 +141,25 @@ export function SiteFooter() {
               </p>
             </div>
             <div>
-              <h2 className="mb-3 text-[1.35rem] font-normal leading-tight">Visit</h2>
+              <h2 className="mb-3 text-[19px] font-normal leading-tight lg:text-[1.6rem]">Visit</h2>
               <p className="text-[15px] leading-relaxed">
                 By appointment
                 <br />
                 Tuesday to Saturday
                 <br />
-                <Link href="/contact" className="hover:underline underline-offset-4">Book a viewing</Link>
+                <Link href="/contact" className={textLink}>Book a viewing</Link>
               </p>
             </div>
           </div>
 
           {/* Row 3: navigation */}
-          <div className="relative grid gap-8 border-b border-ink pt-10 md:min-h-[17rem] md:grid-cols-[1fr_auto] md:px-[8%]">
-            <div className="flex flex-col gap-10 pb-2 sm:flex-row sm:gap-16 md:pb-[2.5rem]">
+          <div className="relative grid gap-8 border-b border-ink pt-10 lg:min-h-[17rem] lg:grid-cols-[1fr_auto] lg:px-[8%]">
+            <div className="flex flex-col gap-10 pb-2 sm:flex-row sm:gap-16 lg:pb-[2.5rem]">
               <nav aria-label="Footer">
                 <ul>
                   {NAV.map((n) => (
                     <li key={n.href}>
-                      <Link href={n.href} className="focus-ring -mx-2 inline-flex min-h-11 items-center px-2 text-[1.6rem] leading-tight hover:underline underline-offset-4">
+                      <Link href={n.href} className="focus-ring -mx-2 inline-flex min-h-[44px] items-center px-2 text-[1.6rem] leading-tight hover:underline underline-offset-4 lg:min-h-0 lg:py-1.5">
                         {n.label}
                       </Link>
                     </li>
@@ -182,7 +183,7 @@ export function SiteFooter() {
                 </ul>
               </div>
             </div>
-            <div className="flex h-36 items-end justify-end gap-8 text-ink md:h-full md:min-h-[11rem]">
+            <div className="flex h-36 items-end justify-end gap-8 text-ink md:h-44 lg:h-full lg:min-h-[11rem]">
               <Vase className="hidden h-[55%] w-auto sm:block" />
               <SideTable className="h-[78%] w-auto" />
             </div>
@@ -190,27 +191,19 @@ export function SiteFooter() {
 
           {/* Row 4: base */}
           <div className="flex flex-wrap items-center justify-between gap-4 pt-8 text-[13px]">
-            <ul className="flex items-center gap-2">
-              {[
-                ["Instagram", "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm5.5-1.5h.01"],
-                ["Email", "M3 6h18v12H3ZM3 7l9 7 9-7"],
-              ].map(([label, d]) => (
-                <li key={label}>
-                  <a
-                    href={label === "Email" ? "mailto:hello@example.com" : "#"}
-                    aria-label={label}
-                    className="focus-ring flex size-11 items-center justify-center rounded-full"
-                  >
-                    <span className="flex size-8 items-center justify-center rounded-full bg-ink text-paper">
-                      <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                        <path d={d} />
-                      </svg>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="text-muted">© {BRAND.name}. Placeholder content.</p>
+            <div className="flex items-center gap-1">
+              <a href="mailto:hello@example.com" aria-label="Email" className="focus-ring flex size-11 items-center justify-center rounded-full">
+                <span className="flex size-8 items-center justify-center rounded-full bg-ink text-paper">
+                  <svg viewBox="0 0 24 24" aria-hidden className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 6h18v12H3ZM3 7l9 7 9-7" />
+                  </svg>
+                </span>
+              </a>
+              <a href="#top" className="focus-ring inline-flex min-h-11 items-center px-3 hover:underline underline-offset-4">
+                Back to top <span aria-hidden className="ml-1.5">↑</span>
+              </a>
+            </div>
+            <p className="text-ink/80">© {BRAND.name}. Placeholder content.</p>
           </div>
         </div>
       </div>
