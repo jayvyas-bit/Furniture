@@ -367,8 +367,8 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
         </span>
         {(
           [
-            ["Zoom out", "−", zoom - 0.2, zoom <= MIN_ZOOM],
-            ["Zoom in", "+", zoom + 0.2, zoom >= MAX_ZOOM],
+            ["Zoom out", "M3 8h10", zoom - 0.2, zoom <= MIN_ZOOM],
+            ["Zoom in", "M3 8h10M8 3v10", zoom + 0.2, zoom >= MAX_ZOOM],
           ] as const
         ).map(([label, glyph, next, disabled]) => (
           <button
@@ -377,9 +377,11 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
             aria-label={label}
             disabled={disabled}
             onClick={() => setZoom(next)}
-            className="focus-ring grid h-11 w-11 place-items-center rounded-full border border-ink/25 bg-paper/90 text-[20px] leading-none backdrop-blur transition hover:border-ink disabled:opacity-35"
+            className="focus-ring grid h-11 w-11 place-items-center rounded-full border border-ink/25 bg-paper/90 backdrop-blur transition hover:border-ink disabled:opacity-35"
           >
-            {glyph}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden>
+              <path d={glyph} />
+            </svg>
           </button>
         ))}
       </div>

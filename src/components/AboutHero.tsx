@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { BRAND, PRODUCTS } from "@/lib/data";
+import { ShowroomVideo } from "./ShowroomVideo";
 
 // Dappled leaf shadow falling from the top of the room: x, y (% of hero), size (rem), rotation, delay.
 const LEAVES: [number, number, number, number, number][] = [
@@ -107,6 +108,7 @@ export function AboutHero() {
             style={{ animationDelay: `${i * 4}s` }}
           />
         ))}
+        <ShowroomVideo />
         <span aria-hidden className="absolute inset-0 bg-black/55" />
         <span className="relative flex min-h-[14rem] flex-col justify-between gap-6 p-4 text-[15px] leading-snug text-white">
           <span className="flex items-center justify-between gap-3">

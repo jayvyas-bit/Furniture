@@ -403,8 +403,6 @@ img[alt*="situ"], img[alt*="styled room"] { will-change: transform; }
    Old page eases out, new page rises in a beat later. Header stays put. */
 :root { --ease-lux: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition { pointer-events: none; }
-@keyframes shutter-label-in { from { opacity: 0; transform: translateY(0.5rem); } }
-@keyframes shutter-label-out { to { opacity: 0; } }
 @keyframes shutter-down { from { transform: translateY(-101%); } to { transform: translateY(0); } }
 @keyframes shutter-up { from { transform: translateY(0); } to { transform: translateY(-101%); } }
 

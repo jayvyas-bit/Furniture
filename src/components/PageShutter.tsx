@@ -3,12 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { NAV } from "@/lib/nav";
-import { PRODUCTS } from "@/lib/data";
-
-// One piece per pillar, shown as a tall slice of its room photograph.
-const SLICES = ["sela-sofa", "tola-lounge-chair", "arden-dining-table", "kora-sideboard", "dune-coffee-table", "vero-console"].map(
-  (slug) => PRODUCTS.find((p) => p.slug === slug)!,
-);
 
 const COLS = 6;
 const STAGGER = 80; // ms between pillars
@@ -37,7 +31,7 @@ export function PageShutter() {
       e.preventDefault(); // Next's Link sees defaultPrevented and stands down
       if (target.current) return;
       const hit = NAV.find((n) => n.href === url.pathname);
-      setLabel(hit ? hit.label : url.pathname.startsWith("/products") ? "Piece" : "");
+      setLabel(hit ? hit.label : url.pathname.startsWith("/products") ? "Piece" : "Aurelle");
       target.current = url.pathname + url.search + url.hash;
       setPhase("down");
       window.setTimeout(() => {
@@ -50,13 +44,6 @@ export function PageShutter() {
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, [router, total]);
-
-  // Warm the images so the pillars never arrive empty.
-  useEffect(() => {
-    SLICES.forEach((p) => {
-      if (p.room) new Image().src = p.room;
-    });
-  }, []);
 
   // New route is in: lift the pillars.
   useEffect(() => {
@@ -78,35 +65,25 @@ export function PageShutter() {
         {Array.from({ length: COLS }, (_, i) => (
           <div
             key={`${phase}-${i}`}
-            className="relative h-full flex-1 overflow-hidden border-r border-paper/40 bg-paper last:border-r-0"
+            className="relative h-full flex-1 overflow-hidden border-r border-ink/15 bg-paper last:border-r-0"
             style={{
               animation: `${phase === "down" ? "shutter-down" : "shutter-up"} ${DUR}ms cubic-bezier(0.22, 1, 0.36, 1) ${i * STAGGER}ms both`,
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={SLICES[i].room!}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
-              style={{ objectPosition: `${[30, 50, 45, 55, 40, 50][i]}% 50%` }}
-            />
-            <div className="absolute inset-0 bg-black/25" />
-            <p className="label absolute left-3 top-4 text-white md:left-[0.9rem] md:top-[1.25rem]">(0{i + 1})</p>
-            <p className="label absolute bottom-4 left-3 hidden text-white/90 md:bottom-[1.25rem] md:left-[0.9rem] md:block">
-              {SLICES[i].name}
-            </p>
+            {/* The destination's name runs across all six pillars; each one
+                holds its own slice, so the word assembles as they land. */}
+            <div
+              className="absolute inset-y-0 flex w-screen items-center justify-center"
+              style={{ left: `calc(${-i} * 100vw / ${COLS})` }}
+            >
+              <span className="display whitespace-nowrap text-[15vw] leading-none tracking-[-0.05em] text-ink">
+                {label}
+              </span>
+            </div>
+            <p className="label absolute left-3 top-4 text-muted md:left-[0.9rem] md:top-[1.25rem]">(0{i + 1})</p>
           </div>
         ))}
       </div>
-      {label && (
-        <p
-          key={phase}
-          className="label absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-paper px-5 py-2.5 text-ink"
-          style={{ animation: `${phase === "down" ? "shutter-label-in" : "shutter-label-out"} 500ms ease ${phase === "down" ? DUR : 0}ms both` }}
-        >
-          ({label})
-        </p>
-      )}
     </div>
   );
 }
