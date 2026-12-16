@@ -12,7 +12,11 @@ const LEAVES: [number, number, number, number, number][] = [
 
 export function AboutHero() {
   const chair = PRODUCTS.find((p) => p.slug === "tola-lounge-chair")!;
-  const card = PRODUCTS.find((p) => p.slug === "dune-coffee-table")!;
+  // A quiet looping film of the pieces in their rooms. To use a real video,
+  // put it at public/videos/showroom.mp4 and swap the frames for <video autoPlay muted loop playsInline>.
+  const film = ["dune-coffee-table", "kora-sideboard", "halden-sectional", "arden-dining-table"].map(
+    (slug) => PRODUCTS.find((p) => p.slug === slug)!,
+  );
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="about-hero-title">
@@ -46,7 +50,7 @@ export function AboutHero() {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center">
-        <div className="reveal-card relative z-10 -mb-[0.4rem] w-[66vw] md:-mb-[0.5rem] md:w-[min(38vw,62svh)]" style={{ ["--d" as string]: "250ms" }}>
+        <div className="reveal-card relative z-10 mb-[7svh] w-[66vw] md:mb-[5svh] md:w-[min(38vw,62svh)]" style={{ ["--d" as string]: "250ms" }}>
           <img
             aria-hidden
             alt=""
@@ -56,18 +60,13 @@ export function AboutHero() {
           />
           <img
             src={chair.image}
-            alt={`${chair.name} standing on a travertine plinth`}
+            alt={`${chair.name} in walnut and linen`}
             width={Math.round(chair.ratio * 1000)}
             height={1000}
             draggable={false}
             className="relative block h-auto w-full select-none"
           />
         </div>
-        {/* Honed stone plinth */}
-        <div
-          aria-hidden
-          className="hero-stone h-[5.5rem] w-[78vw] rounded-t-[9px] md:h-[9rem] md:w-[44vw]"
-        />
       </div>
 
       {/* Bottom left: line + scroll cue */}
@@ -87,13 +86,23 @@ export function AboutHero() {
         href="/contact"
         className="focus-ring group absolute bottom-6 right-5 z-20 hidden w-[20rem] overflow-hidden rounded-[9px] sm:block md:bottom-[2rem] md:right-[1.25rem] md:w-[17rem]"
       >
-        <img
-          src={card.room ?? card.image}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-        />
+        {film.map((p, i) => (
+          <img
+            key={p.slug}
+            src={p.room ?? p.image}
+            alt=""
+            className="film-frame absolute inset-0 h-full w-full object-cover"
+            style={{ animationDelay: `${i * 4}s` }}
+          />
+        ))}
         <span aria-hidden className="absolute inset-0 bg-black/40" />
-        <span className="relative flex min-h-[11rem] flex-col justify-between p-4 text-[15px] leading-snug text-white">
+        <span className="relative flex min-h-[14rem] flex-col justify-between gap-6 p-4 text-[15px] leading-snug text-white">
+          <span className="flex items-center justify-between gap-3">
+            <span className="label flex items-center gap-2 text-white/80">
+              <span aria-hidden className="film-dot h-1.5 w-1.5 rounded-full bg-[#e8c9a0]" />
+              (Showroom)
+            </span>
+          </span>
           <span>Come and see the pieces in a real room.</span>
           <span className="inline-flex w-fit rounded-full bg-paper px-4 py-2 text-[12px] font-normal uppercase tracking-[0.06em] text-ink">
             Book a viewing
