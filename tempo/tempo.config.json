@@ -1,0 +1,15 @@
+{
+  "hostFramework": "nextjs",
+  "paths": {
+    "canvases": "./designs"
+  },
+  "scripts": {
+    "install": "cd .. && npm install && cd tempo && npm install",
+    "start": "npm run dev"
+  },
+  "apps": [
+    {
+      "start": "npx next dev -p ${APP_PORT}"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "major": 4,
+  "appRoot": "./..",
+  "roots": [
+    {
+      "file": "../src/app/globals.css",
+      "engine": true,
+      "tailwind": true,
+      "config": false
+    }
+  ],
+  "owner": "../src/app/globals.css",
+  "globals": "./app/globals.css",
+  "config": null,
+  "sources": [
+    "../src",
+    "./designs"
+  ],
+  "legacyRoots": []
+}
