@@ -4,6 +4,7 @@ import { BRAND } from "@/lib/data";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CursorLight } from "@/components/CursorLight";
+import { Magnetic } from "@/components/Magnetic";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,10 +23,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <div className="scroll-bar" aria-hidden />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <CursorLight />
+        <Magnetic />
       </body>
     </html>
   );

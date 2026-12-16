@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND, COLLECTIONS, PRODUCTS } from "@/lib/data";
+import { Words } from "@/components/Words";
 import { ProductTile } from "@/components/ProductTile";
 
 const FEATURED = ["sela-sofa", "kora-sideboard", "dune-coffee-table", "tola-lounge-chair"];
@@ -31,13 +32,13 @@ export default function Home() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/collections"
-              className="focus-ring inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
+              className="focus-ring magnetic inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
             >
-              Explore the collection <span aria-hidden>→</span>
+              Explore the collection <span aria-hidden className="pill-arrow">→</span>
             </Link>
             <Link
               href="/about"
-              className="focus-ring inline-flex items-center rounded-full border border-line px-7 py-3.5 text-[15px] transition-colors duration-500 hover:border-ink"
+              className="focus-ring magnetic inline-flex items-center rounded-full border border-line px-7 py-3.5 text-[15px] transition-colors duration-500 hover:border-ink"
             >
               Our story
             </Link>
@@ -46,17 +47,17 @@ export default function Home() {
       </section>
 
       {/* Photo */}
-      <section className="mt-14 md:mt-[4rem]">
+      <section className="mt-14 md:mt-[4rem] sd-clip">
         <Link
           href="/products/sela-sofa"
-          className="focus-ring group relative block w-full aspect-[4/5] overflow-hidden spot rounded-[9px] border border-line transition-colors duration-500 hover:border-ink sm:aspect-[4/3] lg:aspect-[16/8] lg:max-h-[calc(100svh-7rem)]"
+          className="focus-ring sd-parent group relative block w-full aspect-[4/5] overflow-hidden spot rounded-[9px] border border-line transition-colors duration-500 hover:border-ink sm:aspect-[4/3] lg:aspect-[16/8] lg:max-h-[calc(100svh-7rem)]"
           aria-label="Sela Sofa, Linen and Walnut"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/products/rooms/sela-sofa.webp"
             alt="The Sela Sofa in linen and walnut, in a softly lit room"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_55%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            className="sd-par absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover object-[50%_55%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
           <span className="absolute bottom-3 right-3 flex h-9 translate-y-2 items-center gap-2 rounded-[3px] bg-ink px-3 text-[12px] font-medium text-paper opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
             explore
@@ -71,23 +72,22 @@ export default function Home() {
       {/* Statement */}
       <section className="mt-24 grid gap-8 md:mt-[9rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
         <p className="label text-muted">(Philosophy)</p>
-        <p className="display text-[clamp(28px,3.4vw,4rem)] leading-[1.05] lg:px-[3rem]">
-          Fewer, better things. Pieces that are quiet in shape, generous in
-          scale and honest about how they are made.
+        <p className="display sd-words text-[clamp(28px,3.4vw,4rem)] leading-[1.05] lg:px-[3rem]">
+          <Words text="Fewer, better things. Pieces that are quiet in shape, generous in scale and honest about how they are made." />
         </p>
       </section>
 
       {/* Featured */}
       <section className="mt-24 md:mt-[9rem]">
-        <div className="mb-8 flex items-baseline justify-between border-t border-line pt-8">
+        <div className="sd-rise mb-8 flex items-baseline justify-between border-t border-line pt-8">
           <p className="label text-muted">(Selected pieces)</p>
-          <Link href="/collections" className="focus-ring label hover:text-muted">
+          <Link href="/collections" className="focus-ring label u-link">
             View all →
           </Link>
         </div>
         <ul className="grid grid-cols-1 gap-5 min-[540px]:grid-cols-2 lg:grid-cols-4 lg:gap-[1.25rem]">
-          {featured.map((p) => (
-            <li key={p.slug}>
+          {featured.map((p, i) => (
+            <li key={p.slug} className="sd-rise" style={{ ["--i" as string]: i }}>
               <ProductTile product={p} />
             </li>
           ))}
@@ -96,10 +96,10 @@ export default function Home() {
 
       {/* Collections */}
       <section className="mt-24 md:mt-[9rem]">
-        <p className="label mb-8 border-t border-line pt-8 text-muted">(Collections)</p>
+        <p className="sd-rise label mb-8 border-t border-line pt-8 text-muted">(Collections)</p>
         <ul>
           {COLLECTIONS.map((c) => (
-            <li key={c.slug} className="border-b border-line first:border-t-0">
+            <li key={c.slug} className="sd-rise border-b border-line first:border-t-0">
               <Link
                 href={`/collections?collection=${c.slug}`}
                 className="focus-ring group grid items-baseline gap-2 py-6 md:grid-cols-[1.25fr_1fr] md:gap-[1.25rem] md:py-[2rem]"
@@ -120,14 +120,14 @@ export default function Home() {
       {/* Closing */}
       <section className="mt-24 pb-8 md:mt-[9rem]">
         <p className="label text-muted">(Contact)</p>
-        <h2 className="display mt-6 max-w-[16ch] text-[clamp(44px,8vw,9rem)]">
+        <h2 className="sd-rise display mt-6 max-w-[16ch] text-[clamp(44px,8vw,9rem)]">
           Let’s talk about <span className="serif">your</span> home.
         </h2>
         <Link
           href="/contact"
           className="focus-ring mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
         >
-          Get in touch <span aria-hidden>→</span>
+          Get in touch <span aria-hidden className="pill-arrow">→</span>
         </Link>
       </section>
     </div>

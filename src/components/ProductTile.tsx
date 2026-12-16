@@ -13,8 +13,19 @@ export function ProductTile({ product }: { product: Product }) {
         aria-label={`${product.name}, ${product.type}`}
       >
         <div className="relative flex aspect-square items-center justify-center overflow-hidden spot rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
+          {product.room && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={product.room}
+              alt=""
+              aria-hidden
+              loading="lazy"
+              draggable={false}
+              className="tile-room absolute inset-0 h-full w-full object-cover"
+            />
+          )}
           <div
-            className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className={`relative transition-transform duration-500 ease-out group-hover:scale-[1.04]${product.room ? " tile-art" : ""}`}
             style={{ width: `${artScale(product) * 78}%` }}
           >
             <ProductArt product={product} bare />

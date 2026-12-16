@@ -318,9 +318,10 @@ body,
 :root[data-theme="dark"] .art-wrap::before { opacity: 1; }
 :root[data-theme="dark"] .art-shadow { filter: brightness(0); opacity: 0.85; }
 :root[data-theme="dark"] .art-wrap > img:not(.art-shadow) { filter: brightness(0.9) contrast(1.03); }
-img[alt*="room"], img[alt*="situ"] { transition: filter 0.9s ease, transform 0.7s ease; }
+img[alt*="room"], img[alt*="situ"], img.tile-room { transition: filter 0.9s ease, transform 0.7s ease; }
 :root[data-theme="dark"] img[alt*="room"],
-:root[data-theme="dark"] img[alt*="situ"] { filter: brightness(0.62) saturate(0.85) sepia(0.18); }
+:root[data-theme="dark"] img[alt*="situ"],
+:root[data-theme="dark"] img.tile-room { filter: brightness(0.62) saturate(0.85) sepia(0.18); }
 
 /* Faint lamplight following the cursor inside outlined cards (evening only). */
 .spot { isolation: isolate; }
@@ -347,3 +348,52 @@ img[alt*="room"], img[alt*="situ"] { transition: filter 0.9s ease, transform 0.7
   font-weight: 400;
   letter-spacing: -0.02em;
 }
+
+/* ---------- Motion layer ----------
+   Scroll-driven animations are pure CSS (animation-timeline). Browsers without
+   support, and visitors who ask for reduced motion, simply see the final state. */
+.pill-arrow { display: inline-block; transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+a:hover > .pill-arrow, button:hover > .pill-arrow { translate: 0.3rem 0; }
+
+.u-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.u-link:hover, .u-link:focus-visible { background-size: 100% 1px; }
+
+/* Second photo of a tile: the piece in its room, faded in on hover. */
+img.tile-room { opacity: 0; transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease; transform: scale(1.04); }
+.tile-art { transition: transform 0.5s ease-out, opacity 0.6s ease; }
+@media (hover: hover) { .group:hover .tile-room { opacity: 1; transform: none; } .group:hover .tile-art { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .magnetic { transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), scale 0.3s ease, opacity 0.3s ease, background-color 0.5s, border-color 0.5s; }
+  .magnetic:active { scale: 0.97; }
+  .page-in { animation: page-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  @keyframes page-in { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
+
+  @supports (animation-timeline: view()) {
+    @keyframes sd-rise { from { opacity: 0; transform: translateY(2.5rem); } to { opacity: 1; transform: none; } }
+    @keyframes sd-clip { from { clip-path: inset(9% 7% 0 7% round 9px); } to { clip-path: inset(0 round 9px); } }
+    @keyframes sd-par { from { translate: 0 -5%; } to { translate: 0 5%; } }
+    @keyframes sd-word { from { opacity: 0.16; } to { opacity: 1; } }
+    @keyframes sd-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes sd-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .sd-rise {
+      animation: sd-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 7%) entry calc(65% + var(--i, 0) * 7%);
+    }
+    .sd-clip { animation: sd-clip linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    .sd-parent { view-timeline: --par block; }
+    .sd-par { animation: sd-par linear both; animation-timeline: --par; animation-range: cover; }
+    .sd-words > span { animation: sd-word linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
+    .sd-line { transform-origin: left; animation: sd-line linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .scroll-bar { animation: sd-bar linear both; animation-timeline: scroll(root); }
+  }
+}
+.scroll-bar { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--bronze); transform-origin: left; transform: scaleX(0); z-index: 70; pointer-events: none; }
+@supports not (animation-timeline: scroll()) { .scroll-bar { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scroll-bar { display: none; } }

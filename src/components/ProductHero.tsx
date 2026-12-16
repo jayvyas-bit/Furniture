@@ -135,9 +135,9 @@ export function ProductHero({
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
               href={`/contact?piece=${encodeURIComponent(product.name)}&intent=enquiry`}
-              className="focus-ring inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85"
+              className="focus-ring magnetic inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85"
             >
-              Enquire <span aria-hidden>→</span>
+              Enquire <span aria-hidden className="pill-arrow">→</span>
             </Link>
             <Link
               href={`/contact?piece=${encodeURIComponent(product.name)}&intent=viewing`}
@@ -161,7 +161,7 @@ export function ProductHero({
           {specs.map((s) => (
             <div
               key={s.label}
-              className="grid grid-cols-[140px_1fr] gap-4 border-b border-line py-4 text-[14px]"
+              className="sd-rise grid grid-cols-[140px_1fr] gap-4 border-b border-line py-4 text-[14px]"
             >
               <dt className="label text-muted">({s.label})</dt>
               <dd>{s.value}</dd>

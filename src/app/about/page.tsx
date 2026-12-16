@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { COLLECTIONS, MATERIAL_TONE, PRODUCTS, type Material } from "@/lib/data";
+import { Words } from "@/components/Words";
 import { artScale, ProductArt } from "@/components/ProductArt";
 
 export const metadata: Metadata = {
@@ -74,13 +75,13 @@ export default function AboutPage() {
       </section>
 
       {/* Image */}
-      <section className="mt-16 md:mt-[6rem]">
-        <div className="relative aspect-[4/5] overflow-hidden spot rounded-[9px] border border-line md:aspect-[16/8]">
+      <section className="sd-clip mt-16 md:mt-[6rem]">
+        <div className="sd-parent relative aspect-[4/5] overflow-hidden spot rounded-[9px] border border-line md:aspect-[16/8]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/products/rooms/sela-sofa.webp"
             alt="The Sela Sofa in linen and walnut, in a softly lit room"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_50%]"
+            className="sd-par absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover object-[50%_50%]"
           />
         </div>
         <p className="label mt-3 text-muted">(Sela Sofa, Linen &amp; Walnut)</p>
@@ -89,10 +90,8 @@ export default function AboutPage() {
       {/* Philosophy */}
       <section className="mt-24 grid gap-8 md:mt-[9rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
         <p className="label text-muted">(Philosophy)</p>
-        <p className="display text-[clamp(28px,3.4vw,4rem)] leading-[1.05] lg:px-[3rem]">
-          We believe a home is calmer with fewer, better things. Pieces that
-          are quiet in shape, generous in scale and honest about how they are
-          made.
+        <p className="display sd-words text-[clamp(28px,3.4vw,4rem)] leading-[1.05] lg:px-[3rem]">
+          <Words text="We believe a home is calmer with fewer, better things. Pieces that are quiet in shape, generous in scale and honest about how they are made." />
         </p>
       </section>
 
@@ -105,7 +104,7 @@ export default function AboutPage() {
           {PROCESS.map((s) => (
             <li
               key={s.n}
-              className="grid gap-3 border-b border-line py-8 md:grid-cols-[1.25fr_1fr] md:gap-[1.25rem] md:py-[2.5rem]"
+              className="sd-rise grid gap-3 border-b border-line py-8 md:grid-cols-[1.25fr_1fr] md:gap-[1.25rem] md:py-[2.5rem]"
             >
               <div className="flex items-baseline gap-6">
                 <span className="label text-muted">({s.n})</span>
@@ -128,7 +127,7 @@ export default function AboutPage() {
           {MATERIALS.map((m) => {
             const piece = PRODUCTS.find((p) => p.slug === m.piece)!;
             return (
-              <li key={m.name}>
+              <li key={m.name} className="sd-rise" style={{ ["--i" as string]: MATERIALS.indexOf(m) }}>
                 <div className="group relative flex aspect-square items-center justify-center overflow-hidden spot rounded-[9px] border border-line transition-colors duration-500 hover:border-ink">
                   <div
                     className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
