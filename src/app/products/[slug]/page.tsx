@@ -71,7 +71,7 @@ async function ProductDetails({
         </p>
         <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className="sd-rise">
               <ProductTile product={p} />
             </li>
           ))}

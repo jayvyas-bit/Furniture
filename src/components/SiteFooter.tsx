@@ -6,7 +6,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-line">
       <div className="grid gap-12 px-5 py-14 md:grid-cols-4 md:px-[1.25rem]">
         <div className="md:col-span-2">
-          <p className="display text-[clamp(36px,5vw,72px)]">{BRAND.name}</p>
+          <p className="sd-rise display text-[clamp(36px,5vw,72px)]">{BRAND.name}</p>
           <p className="mt-4 max-w-sm text-muted">{BRAND.tagline}.</p>
         </div>
 

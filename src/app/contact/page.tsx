@@ -45,7 +45,7 @@ export default function ContactPage() {
             {DETAILS.map((d) => (
               <div
                 key={d.label}
-                className="grid grid-cols-[140px_1fr] gap-4 border-b border-line py-4 text-[14px]"
+                className="sd-rise grid grid-cols-[140px_1fr] gap-4 border-b border-line py-4 text-[14px]"
               >
                 <dt className="label text-muted">({d.label})</dt>
                 <dd>
