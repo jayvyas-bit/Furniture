@@ -25,7 +25,7 @@ export function specsFor(p: Product): Spec[] {
     { label: "Made in", value: "Placeholder workshop" },
     {
       label: "Lead time",
-      value: p.customizable ? "10–14 weeks, made to order" : "6–8 weeks",
+      value: "10–14 weeks, made to order",
     },
     {
       label: "Personalisation",

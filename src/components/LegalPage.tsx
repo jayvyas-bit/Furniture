@@ -27,7 +27,7 @@ export function LegalPage({
 
       <div className="mt-14 grid gap-10 md:mt-[6rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
         <div>
-          <p className="label text-muted">Last updated {updated}</p>
+          <p className="label text-muted">(Last updated {updated})</p>
           <p className="mt-6 max-w-xl text-[17px]">{intro}</p>
         </div>
         <ol className="lg:px-[3rem]">

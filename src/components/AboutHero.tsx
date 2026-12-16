@@ -88,7 +88,7 @@ export function AboutHero() {
       {/* Mobile: the invitation card is hidden, so offer the booking directly */}
       <Link
         href="/contact?intent=viewing"
-        className="focus-ring pointer-events-auto absolute bottom-6 left-1/2 z-20 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-6 text-[14px] text-paper sm:hidden"
+        className="focus-ring pointer-events-auto absolute bottom-6 left-1/2 z-20 inline-flex min-h-11 -translate-x-1/2 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper sm:hidden"
       >
         Book a viewing
       </Link>
@@ -118,7 +118,7 @@ export function AboutHero() {
             </span>
           </span>
           <span>Come and see the pieces in a real room.</span>
-          <span className="inline-flex w-fit rounded-full bg-paper px-4 py-2 text-[12px] font-normal uppercase tracking-[0.06em] text-ink">
+          <span className="inline-flex w-fit min-h-11 items-center rounded-full bg-paper px-6 text-[15px] text-ink">
             Book a viewing
           </span>
         </span>

@@ -57,8 +57,7 @@ export function ProductHero({
         </div>
         <div className="mt-3 flex items-center justify-between gap-4">
           <p className="label text-muted" aria-live="polite">
-            (View {view + 1} / {views}){" "}
-            {mode === "room" ? "In situ" : `${product.materials[finish]} finish`}
+            ({mode === "room" ? "In situ" : `${product.materials[finish]} finish`}, {view + 1} / {views})
           </p>
           {views > 1 && (
             <div role="group" aria-label="Image view" className="flex gap-2">
@@ -68,7 +67,7 @@ export function ProductHero({
                   type="button"
                   onClick={() => setView(i)}
                   aria-pressed={view === i}
-                  className={`focus-ring rounded-full border px-4 py-1.5 text-[12px] transition-colors duration-500 ${
+                  className={`focus-ring min-h-11 rounded-full border px-5 text-[14px] transition-colors duration-500 ${
                     view === i
                       ? "border-ink bg-ink text-paper"
                       : "border-line hover:border-ink"
@@ -84,6 +83,7 @@ export function ProductHero({
 
       <div className="lg:px-[3rem] lg:pt-4">
         <nav aria-label="Breadcrumb" className="label text-muted">
+          (
           <Link href="/collections" className="focus-ring hover:text-ink">
             Collection
           </Link>{" "}
@@ -94,6 +94,7 @@ export function ProductHero({
           >
             {collection?.name}
           </Link>
+          )
         </nav>
 
         <h1 className="display mt-6 text-[clamp(48px,7vw,8rem)]">
@@ -103,10 +104,11 @@ export function ProductHero({
           {product.summary}
         </p>
 
+        {product.materials.length > 1 && (
         <div className="mt-10" role="group" aria-label="Finish">
           <p className="label mb-3 text-muted">
-            (Finish){" "}
-            <span className="text-ink">{product.materials[finish]}</span>
+            (Finish:{" "}
+            <span className="text-ink">{product.materials[finish]}</span>)
           </p>
           <div className="flex flex-wrap gap-3">
             {product.materials.map((m, i) => (
@@ -116,7 +118,7 @@ export function ProductHero({
                 onClick={() => setFinish(i)}
                 aria-pressed={finish === i}
                 aria-label={m}
-                className={`focus-ring flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-4 text-[13px] transition ${
+                className={`focus-ring flex min-h-11 items-center gap-2 rounded-full border pl-2 pr-5 text-[14px] transition ${
                   finish === i ? "border-ink" : "border-line hover:border-ink"
                 }`}
               >
@@ -129,9 +131,10 @@ export function ProductHero({
             ))}
           </div>
         </div>
+        )}
 
         <div className="mt-10">
-          <span className="label text-muted">Price on request</span>
+          <span className="label text-muted">(Price on request)</span>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
               href={`/contact?piece=${encodeURIComponent(product.name)}&intent=enquiry`}

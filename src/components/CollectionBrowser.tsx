@@ -1,6 +1,8 @@
 "use client";
 
 import { ThemeToggle } from "./ThemeToggle";
+import { SoundToggle } from "./SoundToggle";
+import { playSound } from "@/lib/sound";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -635,6 +637,7 @@ export function CollectionBrowser({
       >
         <Link
           href="/"
+          style={{ viewTransitionName: "site-logo" }}
           className="focus-ring intro-logo pointer-events-auto absolute left-5 top-5 text-[26px] font-normal leading-none tracking-[-0.04em] md:left-[1.25rem] md:top-[2.3rem] md:text-[2.6rem] md:leading-none"
         >
           {BRAND.name}
@@ -685,14 +688,18 @@ export function CollectionBrowser({
           aria-hidden
         />
       )}
-      <div className="intro-ui fixed right-5 top-[15px] z-[60] md:right-[1.25rem] md:top-[1.93rem]">
+      <div style={{ viewTransitionName: "site-menu" }} className="intro-ui fixed right-5 top-[15px] z-[60] md:right-[1.25rem] md:top-[1.93rem]">
         <nav
           aria-label="Primary"
           className="flex flex-row-reverse items-start gap-[3px] md:gap-[0.25rem]"
         >
           <button
             type="button"
-            onClick={() => setMenuOpen((v) => !v)}
+            data-sound="own"
+            onClick={() => {
+              playSound(menuOpen ? "close" : "open");
+              setMenuOpen((v) => !v);
+            }}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             className={`focus-ring grid h-9 w-9 shrink-0 place-items-center border border-ink bg-ink text-paper transition-[border-radius] duration-500 md:h-[3.333rem] md:w-[3.333rem] ${
@@ -732,6 +739,9 @@ export function CollectionBrowser({
               })}
               <li style={{ animation: "menu-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 220ms backwards" }}>
                 <ThemeToggle />
+              </li>
+              <li style={{ animation: "menu-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 275ms backwards" }}>
+                <SoundToggle />
               </li>
             </ul>
           )}

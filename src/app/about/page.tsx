@@ -160,7 +160,7 @@ export default function AboutPage() {
             </p>
             <Link
               href="/contact?intent=viewing"
-              className="focus-ring magnetic mt-8 inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
+              className="focus-ring magnetic mt-8 inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85"
             >
               Book a viewing
             </Link>
@@ -175,7 +175,7 @@ export default function AboutPage() {
           </h2>
           <Link
             href="/contact"
-            className="focus-ring magnetic mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
+            className="focus-ring magnetic mt-10 inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85"
           >
             Get in touch
           </Link>

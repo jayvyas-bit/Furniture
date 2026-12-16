@@ -155,7 +155,7 @@ export function ContactForm({ pieces }: { pieces: string[] }) {
       <button
         type="submit"
         disabled={busy}
-        className="focus-ring magnetic mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85 disabled:opacity-50"
+        className="focus-ring magnetic mt-10 inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85 disabled:opacity-50"
       >
         {busy ? "Sending…" : "Send message"}
       </button>
