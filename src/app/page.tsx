@@ -36,12 +36,6 @@ export default function Home() {
             >
               Explore the collection <span aria-hidden className="pill-arrow">→</span>
             </Link>
-            <Link
-              href="/about"
-              className="focus-ring magnetic inline-flex items-center rounded-full border border-line px-7 py-3.5 text-[15px] transition-colors duration-500 hover:border-ink"
-            >
-              Our story
-            </Link>
           </div>
         </div>
       </section>

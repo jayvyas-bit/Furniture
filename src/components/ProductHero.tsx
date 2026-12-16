@@ -139,18 +139,6 @@ export function ProductHero({
             >
               Enquire <span aria-hidden className="pill-arrow">→</span>
             </Link>
-            <Link
-              href={`/contact?piece=${encodeURIComponent(product.name)}&intent=viewing`}
-              className="focus-ring inline-flex min-h-11 items-center rounded-full border border-line px-6 text-[15px] transition-colors duration-500 hover:border-ink"
-            >
-              Book a viewing
-            </Link>
-            <Link
-              href={`/contact?piece=${encodeURIComponent(product.name)}&intent=swatches`}
-              className="focus-ring inline-flex min-h-11 items-center rounded-full border border-line px-6 text-[15px] transition-colors duration-500 hover:border-ink"
-            >
-              Request swatches
-            </Link>
           </div>
           <p className="mt-4 text-[13px] text-muted">
             Made to order in 10 to 14 weeks. We reply within two working days.
