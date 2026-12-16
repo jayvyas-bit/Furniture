@@ -362,8 +362,10 @@ a:hover > .pill-arrow, button:hover > .pill-arrow { translate: 0.3rem 0; }
 .u-link:hover, .u-link:focus-visible { background-size: 100% 1px; }
 
 /* Second photo of a tile: the piece in its room, faded in on hover. */
-img.tile-room { opacity: 0; transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease; transform: scale(1.04); }
-.tile-art { transition: transform 0.5s ease-out, opacity 0.6s ease; }
+img.tile-room { opacity: 0.004; will-change: opacity, transform; transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease; transform: scale(1.04); }
+.tile-art { will-change: transform, opacity; transition: transform 0.5s ease-out, opacity 0.6s ease; }
+/* Keep big hover-scaled photos on their own layer so they don't re-raster (snap) when the zoom ends. */
+img[alt*="situ"], img[alt*="styled room"] { will-change: transform; }
 @media (hover: hover) { .group:hover .tile-room { opacity: 1; transform: none; } .group:hover .tile-art { opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -413,4 +415,19 @@ img.tile-room { opacity: 0; transition: opacity 0.7s ease, transform 1.2s cubic-
   ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) {
     animation-duration: 0s !important; animation-delay: 0s !important;
   }
+}
+
+/* About hero: swaying leaf shadows and the stone plinth. */
+@keyframes hero-sway { from { transform: translate(-1.2rem, 0.4rem) scale(1); } to { transform: translate(1.2rem, -0.4rem) scale(1.08); } }
+.hero-leaf { animation: hero-sway 9s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .hero-leaf { animation: none; } }
+.hero-stone {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg, #d8cfbd 0%, #c4b9a3 100%);
+}
+:root[data-theme="dark"] .hero-stone {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .6  0 0 0 0 .55  0 0 0 0 .45  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    linear-gradient(180deg, #3a342b 0%, #2a251e 100%);
 }

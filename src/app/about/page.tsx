@@ -3,6 +3,7 @@ import Link from "next/link";
 import { COLLECTIONS, MATERIAL_TONE, PRODUCTS, type Material } from "@/lib/data";
 import { Words } from "@/components/Words";
 import { artScale, ProductArt } from "@/components/ProductArt";
+import { AboutHero } from "@/components/AboutHero";
 
 export const metadata: Metadata = {
   title: "About",
@@ -53,21 +54,13 @@ const MATERIALS: { name: Material; note: string; piece: string }[] = [
 
 export default function AboutPage() {
   return (
-    <div className="px-5 pt-24 md:px-[1.25rem] md:pt-[8rem]">
+    <>
+      <AboutHero />
+      <div className="px-5 md:px-[1.25rem]">
       {/* Intro */}
-      <section className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
-        <div>
-          <p className="label text-muted">(About)</p>
-          <h1 className="display mt-6 text-[clamp(48px,9vw,11rem)]">
-            <span className="reveal-line">
-              <span>Made slowly,</span>
-            </span>
-            <span className="reveal-line">
-              <span style={{ ["--d" as string]: "120ms" }}>to be kept.</span>
-            </span>
-          </h1>
-        </div>
-        <p className="max-w-md self-end text-[17px] text-muted lg:px-[3rem]">
+      <section id="about-intro" className="mt-20 grid scroll-mt-24 gap-10 md:mt-[8rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
+        <p className="label text-muted">(About)</p>
+        <p className="max-w-md text-[17px] text-muted lg:px-[3rem]">
           Aurelle is a small atelier making furniture and decor to order. We
           design calm, sculptural pieces in solid wood, stone and linen, and
           adjust each one to the home it is going to.
@@ -75,7 +68,7 @@ export default function AboutPage() {
       </section>
 
       {/* Image */}
-      <section className="sd-clip mt-16 md:mt-[6rem]">
+      <section className="sd-clip mt-10 md:mt-[4rem]">
         <div className="sd-parent relative aspect-[4/5] overflow-hidden spot rounded-[9px] border border-line md:aspect-[16/8]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -194,6 +187,7 @@ export default function AboutPage() {
           Get in touch <span aria-hidden>→</span>
         </Link>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
