@@ -16,15 +16,6 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const [overFooter, setOverFooter] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  // Once the page moves, give the logo a soft backing so it stays legible over photos.
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 80);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
 
   // Fade the fixed logo and menu away once the footer reaches the top of the
   // viewport, so they never float over its artwork.
@@ -48,7 +39,7 @@ export function SiteHeader() {
       <Link
         href="/"
         style={{ viewTransitionName: "site-logo" }}
-        className={`focus-ring ${fade} ${scrolled ? "bg-paper/75 backdrop-blur-md" : ""} -ml-2 rounded-[6px] px-2 py-1 fixed left-5 top-5 z-[60] text-[26px] font-normal leading-none tracking-[-0.04em] md:left-[1.25rem] md:top-[2.3rem] md:text-[2.6rem]`}
+        className={`focus-ring ${fade} fixed left-5 top-5 z-[60] text-[26px] font-normal leading-none tracking-[-0.04em] md:left-[1.25rem] md:top-[2.3rem] md:text-[2.6rem]`}
         aria-hidden={hide || undefined}
         tabIndex={hide ? -1 : undefined}
       >
