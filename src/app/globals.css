@@ -362,12 +362,11 @@ a:hover > .pill-arrow, button:hover > .pill-arrow { translate: 0.3rem 0; }
 }
 .u-link:hover, .u-link:focus-visible { background-size: 100% 1px; }
 
-/* Second photo of a tile: the piece in its room, faded in on hover. */
-img.tile-room { opacity: 0.004; will-change: opacity, transform; transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease; transform: scale(1.04); }
-.tile-art { will-change: transform, opacity; transition: transform 0.5s ease-out, opacity 0.6s ease; }
+/* Second photo of a tile: the piece in its room, wiped up from the bottom on hover (no crossfade, so the two sofas never ghost over each other). */
+img.tile-room { clip-path: inset(100% 0 0 0); will-change: clip-path; transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
 /* Keep big hover-scaled photos on their own layer so they don't re-raster (snap) when the zoom ends. */
 img[alt*="situ"], img[alt*="styled room"] { will-change: transform; }
-@media (hover: hover) { .group:hover .tile-room { opacity: 1; transform: none; } .group:hover .tile-art { opacity: 0; } }
+@media (hover: hover) { .group:hover .tile-room { clip-path: inset(0); } }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }

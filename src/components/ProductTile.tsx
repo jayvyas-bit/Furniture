@@ -13,6 +13,13 @@ export function ProductTile({ product }: { product: Product }) {
         aria-label={`${product.name}, ${product.type}`}
       >
         <div className="relative flex aspect-square items-center justify-center overflow-hidden spot rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
+          <div
+            className="relative"
+            style={{ width: `${artScale(product) * 78}%` }}
+          >
+            <ProductArt product={product} bare />
+          </div>
+
           {product.room && (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -21,20 +28,13 @@ export function ProductTile({ product }: { product: Product }) {
               aria-hidden
               loading="lazy"
               draggable={false}
-              className="tile-room absolute inset-0 h-full w-full object-cover"
+              className="tile-room absolute inset-0 z-10 h-full w-full object-cover"
             />
           )}
-          <div
-            className={`relative transition-transform duration-500 ease-out group-hover:scale-[1.04]${product.room ? " tile-art" : ""}`}
-            style={{ width: `${artScale(product) * 78}%` }}
-          >
-            <ProductArt product={product} bare />
-          </div>
-
           {product.isNew && (
-            <span className="absolute left-4 top-4 text-[12px] text-bronze">(New)</span>
+            <span className="absolute left-4 top-4 z-20 text-[12px] text-bronze">(New)</span>
           )}
-          <span className="absolute bottom-3 right-3 flex h-9 translate-y-2 items-center gap-2 rounded-[3px] bg-ink px-3 text-[12px] font-medium text-paper opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <span className="absolute bottom-3 right-3 z-20 flex h-9 translate-y-2 items-center gap-2 rounded-[3px] bg-ink px-3 text-[12px] font-medium text-paper opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
             explore
             <svg
               width="11"

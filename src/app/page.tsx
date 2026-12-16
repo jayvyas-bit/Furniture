@@ -17,6 +17,13 @@ const COLLECTION_PIECE: Record<string, { slug: string; focus: string }> = {
   "walnut-studio": { slug: "arden-dining-table", focus: "50% 38%" },
 };
 
+// Close crops of the existing room photographs: the material, up close.
+const CRAFT: { slug: string; focus: string; zoom: string; name: string; text: string }[] = [
+  { slug: "kora-sideboard", focus: "50% 58%", zoom: "scale-[2.6]", name: "Solid walnut", text: "Quarter-sawn and matched by eye, so the grain runs across every door." },
+  { slug: "dune-coffee-table", focus: "68% 50%", zoom: "scale-[2.6]", name: "Honed travertine", text: "Set flush into the walnut by hand, then finished until the join disappears." },
+  { slug: "halden-sectional", focus: "30% 52%", zoom: "scale-[2.6]", name: "Heavy linen", text: "Woven for weight, cut to the frame and stitched in our own workshop." },
+];
+
 function Photo({ p, className = "" }: { p: Product; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -89,7 +96,7 @@ export default function Home() {
         <ul className="sd-rise grid grid-cols-2 gap-y-8 border-t border-line pt-8 md:grid-cols-4 md:gap-[1.25rem]">
           {[
             ["Made to order", "Every piece, by hand"],
-            ["8 to 12 weeks", "From drawing to delivery"],
+            ["10 to 14 weeks", "From drawing to delivery"],
             ["Three materials", "Walnut, stone and linen"],
             ["Placed in your home", "Delivered and set by us"],
           ].map(([a, b]) => (
@@ -121,6 +128,35 @@ export default function Home() {
                     <span className="label u-link">View →</span>
                   </div>
                 </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Craft: the materials up close */}
+      <section className="mt-24 md:mt-[9rem]">
+        <p className="sd-rise label mb-6 border-t border-line pt-8 text-muted">(Craft)</p>
+        <h2 className="sd-rise display max-w-[18ch] text-[clamp(40px,6.4vw,7.5rem)]">
+          Cut, joined and finished <span className="serif">by hand.</span>
+        </h2>
+        <ul className="mt-12 grid gap-10 md:mt-[5rem] md:grid-cols-3 md:gap-[1.25rem]">
+          {CRAFT.map((c, i) => {
+            const p = bySlug(c.slug);
+            return (
+              <li key={c.name} className="sd-rise" style={{ ["--i" as string]: i }}>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[9px] border border-line md:aspect-square">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={p.room!}
+                    alt={`${c.name}, close up`}
+                    loading="lazy"
+                    style={{ objectPosition: c.focus }}
+                    className={`absolute inset-0 h-full w-full ${c.zoom} object-cover`}
+                  />
+                </div>
+                <h3 className="mt-4 text-[22px] font-light tracking-[-0.03em]">{c.name}</h3>
+                <p className="mt-2 max-w-[34ch] text-[15px] text-muted">{c.text}</p>
               </li>
             );
           })}

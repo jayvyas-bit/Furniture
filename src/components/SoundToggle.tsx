@@ -10,6 +10,7 @@ export function SoundToggle() {
   return (
     <button
       type="button"
+      data-sound="own"
       onClick={() => {
         setSoundOn(!on);
         if (!on) playSound("open"); // confirms sound is on, and unlocks audio
