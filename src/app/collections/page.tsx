@@ -47,7 +47,7 @@ async function Browser({
 
 export default function CollectionsPage(props: PageProps<"/collections">) {
   return (
-    <Suspense fallback={<div className="h-svh" aria-hidden />}>
+    <Suspense fallback={<CollectionBrowser initial={{}} initialView="explore" />}>
       <Browser searchParams={props.searchParams} />
     </Suspense>
   );
