@@ -103,9 +103,8 @@ export function SiteFooter() {
     >
       <div className="grid gap-10 px-5 pt-10 pb-8 md:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] md:gap-[3rem] md:px-[1.25rem] md:pt-[3rem]">
         {/* Monogram slab */}
-        <div className="flex flex-row items-end justify-between gap-6 md:min-h-[58rem] md:flex-col md:items-start md:justify-between">
-          <p className="display text-[clamp(32px,4vw,56px)]">{BRAND.name}</p>
-          <Monogram className="h-40 w-auto text-ink md:h-[42rem] md:w-full" />
+        <div className="flex flex-row items-end gap-6 md:min-h-[58rem] md:flex-col md:items-start md:justify-end">
+          <Monogram className="h-40 w-auto text-ink md:h-[50rem] md:w-full" />
         </div>
 
         <div className="min-w-0">
