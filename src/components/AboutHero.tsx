@@ -39,14 +39,14 @@ export function AboutHero() {
       <div className="relative flex flex-1 items-center justify-center px-5 pt-24 pb-[22vh] md:pt-0 md:pb-[20vh]">
         <p
           aria-hidden
-          className="reveal-line display select-none text-[24vw] md:text-[clamp(72px,21vw,32rem)] leading-[0.82] tracking-[-0.06em]"
+          className="reveal-line display select-none text-[24vw] md:text-[min(21vw,36svh)] leading-[0.82] tracking-[-0.06em]"
         >
           <span>{BRAND.name}</span>
         </p>
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center">
-        <div className="reveal-card relative z-10 -mb-[1.2rem] w-[66vw] md:-mb-[2.2rem] md:w-[38vw]" style={{ ["--d" as string]: "250ms" }}>
+        <div className="reveal-card relative z-10 -mb-[0.4rem] w-[66vw] md:-mb-[0.5rem] md:w-[min(38vw,62svh)]" style={{ ["--d" as string]: "250ms" }}>
           <img
             aria-hidden
             alt=""
