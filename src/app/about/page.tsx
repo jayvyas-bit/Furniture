@@ -125,7 +125,7 @@ export default function AboutPage() {
                     height={766}
                     loading="lazy"
                     decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.04]"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.04]"
                   />
                 </div>
                 <h3 className="mt-3 text-[18px] font-light tracking-[-0.03em]">{m.name}</h3>

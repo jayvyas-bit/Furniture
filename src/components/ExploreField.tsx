@@ -131,7 +131,7 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
   );
 
   const setZoom = useCallback(
-    (next: number) => {
+    (next: number, commit = true) => {
       const el = wrap.current;
       if (!el) return;
       const z0 = zoomRef.current;
@@ -144,11 +144,32 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
         y: cy - (cy - pos.current.y) * (z1 / z0),
       };
       zoomRef.current = z1;
-      setZoomState(z1);
+      if (commit) setZoomState(z1);
       tgt.current = { ...pos.current };
       apply();
     },
     [apply],
+  );
+
+  // Buttons glide to the new zoom instead of jumping.
+  const zoomAnim = useRef(0);
+  const glideZoom = useCallback(
+    (next: number) => {
+      cancelAnimationFrame(zoomAnim.current);
+      const from = zoomRef.current;
+      const to = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, next));
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setZoom(to);
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - t0) / 700);
+        const e = 1 - Math.pow(1 - t, 4);
+        setZoom(from + (to - from) * e, t === 1);
+        if (t < 1) zoomAnim.current = requestAnimationFrame(tick);
+      };
+      zoomAnim.current = requestAnimationFrame(tick);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
   );
 
   // Start with the middle of the tile in the middle of the screen.
@@ -367,8 +388,8 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
         </span>
         {(
           [
-            ["Zoom out", "M3 8h10", zoom - 0.2, zoom <= MIN_ZOOM],
-            ["Zoom in", "M3 8h10M8 3v10", zoom + 0.2, zoom >= MAX_ZOOM],
+            ["Zoom out", "M3 8h10", -0.2, zoom <= MIN_ZOOM],
+            ["Zoom in", "M3 8h10M8 3v10", 0.2, zoom >= MAX_ZOOM],
           ] as const
         ).map(([label, glyph, next, disabled]) => (
           <button
@@ -376,7 +397,7 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
             type="button"
             aria-label={label}
             disabled={disabled}
-            onClick={() => setZoom(next)}
+            onClick={() => glideZoom(zoomRef.current + next)}
             className="focus-ring grid h-11 w-11 place-items-center rounded-full border border-ink/25 bg-paper/90 backdrop-blur transition hover:border-ink disabled:opacity-35"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden>

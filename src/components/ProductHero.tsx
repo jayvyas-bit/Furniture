@@ -36,7 +36,7 @@ export function ProductHero({
         <div className="group relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden spot rounded-[9px] border border-line transition-colors duration-500 hover:border-ink focus-within:border-ink lg:aspect-auto lg:h-[calc(100svh-12rem)]">
           {mode === "cut" || !product.room ? (
             <div key="cut" className="view-in" style={{ width: `${Math.min(artScale(product), 1) * 82}%` }}>
-              <div className="transition-transform duration-500 ease-out group-hover:scale-[1.04]">
+              <div className="transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
                 <ProductArt product={shown} bare />
               </div>
             </div>
@@ -47,7 +47,7 @@ export function ProductHero({
               src={product.room}
               alt={`${product.name} in a styled room`}
               draggable={false}
-              className="view-in absolute inset-0 h-full w-full select-none object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="view-in absolute inset-0 h-full w-full select-none object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
             />
           )}
 

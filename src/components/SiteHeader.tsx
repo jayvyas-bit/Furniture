@@ -29,7 +29,7 @@ export function SiteHeader() {
     return () => io.disconnect();
   }, [pathname]);
   const hide = overFooter && !open;
-  const fade = `transition-opacity duration-300 ${hide ? "pointer-events-none opacity-0" : ""}`;
+  const fade = `transition-opacity duration-500 ${hide ? "pointer-events-none opacity-0" : ""}`;
   // The collections page brings its own top bar (logo, view controls, menu).
   if (pathname === "/collections") return null;
 
@@ -98,7 +98,7 @@ export function SiteHeader() {
                       className="focus-ring group/l flex h-9 items-center rounded-[4px] bg-ink px-3 text-[12px] font-normal text-paper md:h-[3.333rem] md:rounded-[0.25rem] md:px-[1rem] md:text-[1rem]"
                     >
                       <span
-                        className={`h-[0.375rem] rounded-full bg-paper transition-all duration-500 ease-out ${
+                        className={`h-[0.375rem] rounded-full bg-paper transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           active
                             ? "mr-[0.4rem] w-[0.375rem]"
                             : "mr-0 w-0 group-hover/l:mr-[0.4rem] group-hover/l:w-[0.375rem] group-focus-visible/l:mr-[0.4rem] group-focus-visible/l:w-[0.375rem]"

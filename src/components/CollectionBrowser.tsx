@@ -186,7 +186,7 @@ function Pill({
       </span>
       {!iconOnly && (
         <span
-          className={`hidden transition-[grid-template-columns] duration-500 ease-out sm:grid ${
+          className={`hidden transition-[grid-template-columns] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:grid ${
             open
               ? "grid-cols-[1fr]"
               : "grid-cols-[0fr] group-hover/pill:grid-cols-[1fr] group-focus-visible/pill:grid-cols-[1fr]"
@@ -726,7 +726,7 @@ export function CollectionBrowser({
                       className="focus-ring group/l flex h-9 items-center rounded-[4px] bg-ink px-3 text-[12px] font-normal text-paper md:h-[3.333rem] md:rounded-[0.25rem] md:px-[1rem] md:text-[1rem]"
                     >
                       <span
-                        className={`h-[0.375rem] rounded-full bg-paper transition-all duration-500 ease-out ${
+                        className={`h-[0.375rem] rounded-full bg-paper transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           active
                             ? "mr-[0.4rem] w-[0.375rem]"
                             : "mr-0 w-0 group-hover/l:mr-[0.4rem] group-hover/l:w-[0.375rem] group-focus-visible/l:mr-[0.4rem] group-focus-visible/l:w-[0.375rem]"
