@@ -45,3 +45,4 @@ tempo/dist/
 
 # local enquiries
 /data/
+!.env.example

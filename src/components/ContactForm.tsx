@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { playSound } from "@/lib/sound";
 
 const field =
@@ -27,6 +27,28 @@ export function ContactForm({ pieces }: { pieces: string[] }) {
   const [error, setError] = useState("");
   const [audience, setAudience] = useState<string>("private");
   const [intent, setIntent] = useState<string>(startIntent);
+  const opened = useRef(0);
+  const cf = useRef<HTMLDivElement>(null);
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+  // Timestamp for the "too fast to be human" check.
+  useEffect(() => {
+    opened.current = Date.now();
+  }, []);
+
+  // Optional Cloudflare Turnstile (invisible-by-default "managed" widget).
+  useEffect(() => {
+    if (!siteKey || sent) return;
+    const render = () =>
+      (window as unknown as { turnstile?: { render: (el: HTMLElement, o: object) => void } })
+        .turnstile?.render(cf.current!, { sitekey: siteKey, theme: "auto" });
+    if ((window as unknown as { turnstile?: unknown }).turnstile) return render();
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.async = true;
+    s.onload = render;
+    document.head.appendChild(s);
+  }, [siteKey, sent]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -37,7 +59,13 @@ export function ContactForm({ pieces }: { pieces: string[] }) {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(f), audience, intent }),
+        body: JSON.stringify({
+          ...Object.fromEntries(f),
+          cf: f.get("cf-turnstile-response"),
+          audience,
+          intent,
+          t: opened.current,
+        }),
       });
       if (!res.ok) throw new Error((await res.json()).error ?? "");
       setSent(true);
@@ -53,7 +81,7 @@ export function ContactForm({ pieces }: { pieces: string[] }) {
     return (
       <div
         role="status"
-        className="view-in flex min-h-[22rem] flex-col justify-between rounded-[9px] border border-ink p-6 md:p-[2.5rem]"
+        className="view-in flex min-h-[22rem] flex-col justify-between max-w-[46rem] border-y border-ink py-8"
       >
         <p className="label text-muted">(Received)</p>
         <div>
@@ -77,9 +105,9 @@ export function ContactForm({ pieces }: { pieces: string[] }) {
   return (
     <form
       onSubmit={submit}
-      className="rounded-[9px] border border-line p-6 transition-colors duration-500 focus-within:border-ink md:p-[2.5rem]"
+      className="max-w-[46rem]"
     >
-      <div className="grid gap-8 md:grid-cols-2 md:gap-x-[2rem]">
+      <div className="grid gap-9 md:grid-cols-2 md:gap-x-[2rem]">
         {[
           ["I am a", AUDIENCES, audience, setAudience],
           ["I would like to", INTENTS, intent, setIntent],
@@ -147,18 +175,22 @@ export function ContactForm({ pieces }: { pieces: string[] }) {
           />
         </label>
       </div>
+      {siteKey && <div ref={cf} className="mt-8" />}
       {error && (
         <p role="alert" className="mt-6 text-[14px] text-bronze">
           {error}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={busy}
-        className="focus-ring magnetic mt-10 inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85 disabled:opacity-50"
-      >
-        {busy ? "Sending…" : "Send message"}
-      </button>
+      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <button
+          type="submit"
+          disabled={busy}
+          className="focus-ring magnetic inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85 disabled:opacity-50"
+        >
+          {busy ? "Sending…" : "Send message"}
+        </button>
+        <p className="label text-muted">(We reply within two working days)</p>
+      </div>
     </form>
   );
 }

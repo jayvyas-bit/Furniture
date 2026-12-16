@@ -3,10 +3,11 @@
 import { useState } from "react";
 
 // Plays public/videos/showroom.mp4 (and .webm if present) over the card's photo frames.
-// Until the file exists, or if it fails to load, the photo loop underneath shows instead.
+// Opt-in: set NEXT_PUBLIC_SHOWROOM_VIDEO=1 once the file is in place, so no 404 is requested before then.
+// If it fails to load, the photo loop underneath shows instead.
 export function ShowroomVideo() {
   const [ok, setOk] = useState(true);
-  if (!ok) return null;
+  if (!ok || !process.env.NEXT_PUBLIC_SHOWROOM_VIDEO) return null;
   return (
     <video
       autoPlay

@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body id="top" className="min-h-full flex flex-col">
         <div className="scroll-bar" aria-hidden />
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main className="min-h-[100svh] flex-1">{children}</main>
         <SiteFooter />
         <CursorLight />
         <Magnetic />

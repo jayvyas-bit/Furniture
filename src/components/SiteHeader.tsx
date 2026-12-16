@@ -66,7 +66,7 @@ export function SiteHeader() {
             }}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className={`focus-ring grid h-9 w-9 shrink-0 place-items-center border border-ink bg-ink text-paper transition-[border-radius] duration-500 md:h-[3.333rem] md:w-[3.333rem] ${
+            className={`focus-ring grid h-11 w-11 shrink-0 place-items-center border border-ink bg-ink text-paper transition-[border-radius] duration-500 md:h-[3.333rem] md:w-[3.333rem] ${
               open ? "rounded-full" : "rounded-[4px] md:rounded-[0.25rem]"
             }`}
           >
@@ -95,7 +95,7 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="focus-ring group/l flex h-9 items-center rounded-[4px] bg-ink px-3 text-[12px] font-normal text-paper md:h-[3.333rem] md:rounded-[0.25rem] md:px-[1rem] md:text-[1rem]"
+                      className="focus-ring group/l flex h-11 items-center rounded-[4px] bg-ink px-3 text-[12px] font-normal text-paper md:h-[3.333rem] md:rounded-[0.25rem] md:px-[1rem] md:text-[1rem]"
                     >
                       <span
                         className={`h-[0.375rem] rounded-full bg-paper transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${

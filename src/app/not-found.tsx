@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <div className="px-5 pb-24 pt-24 md:px-[1.25rem] md:pt-[8rem]">
       <p className="label text-muted">(404)</p>
-      <h1 className="display mt-6 max-w-[14ch] text-[clamp(48px,9vw,10rem)]">
+      <h1 className="display mt-6 max-w-[14ch] text-[clamp(44px,6.6vw,8rem)] leading-[0.98]">
         This page has <span className="serif">moved</span> on.
       </h1>
       <p className="mt-8 max-w-md text-[17px] text-muted">

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PRODUCTS } from "@/lib/data";
 import { artScale, ProductArt } from "./ProductArt";
 
@@ -12,8 +12,7 @@ import { artScale, ProductArt } from "./ProductArt";
 const COLS = 5;
 const CELL_W = 500;
 const CELL_H = 480;
-const TILE_W = COLS * CELL_W;
-const TILE_H = Math.ceil(PRODUCTS.length / COLS) * CELL_H;
+const ROWS = Math.ceil(PRODUCTS.length / COLS);
 const BASE_W = 290; // on-screen width of the largest piece at zoom 1
 
 const JITTER: [number, number][] = [
@@ -31,11 +30,12 @@ const JITTER: [number, number][] = [
   [-50, 20],
 ];
 
-function slot(i: number) {
+// k tightens the spacing on small screens so pieces don't float far apart.
+function slot(i: number, k: number) {
   const [jx, jy] = JITTER[i % JITTER.length];
   return {
-    x: CELL_W / 2 + CELL_W * (i % COLS) + jx * 0.6,
-    y: CELL_H / 2 + CELL_H * Math.floor(i / COLS) + jy * 0.6,
+    x: k * (CELL_W / 2 + CELL_W * (i % COLS) + jx * 0.6),
+    y: k * (CELL_H / 2 + CELL_H * Math.floor(i / COLS) + jy * 0.6),
   };
 }
 
@@ -65,6 +65,16 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
     }[]
   >([]);
   const [zoom, setZoomState] = useState(1);
+  // null on the server and first render, then measured (avoids hydration mismatch).
+  const k = useSyncExternalStore(
+    () => () => {},
+    () => (window.innerWidth < 768 ? 0.58 : 1),
+    () => null,
+  );
+  const kk = k ?? 1;
+  const TILE_W = COLS * CELL_W * kk;
+  const TILE_H = ROWS * CELL_H * kk;
+  const pieceK = kk < 1 ? 0.8 : 1;
 
   // Products pop in (scale 0 -> overshoot -> 1) as they enter the viewport and
   // reset to 0 once well outside it, as on Palmer.
@@ -113,7 +123,7 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
       layer.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0) scale(${z})`;
     }
     reveal();
-  }, [reveal]);
+  }, [reveal, TILE_W, TILE_H]);
 
   const centreOn = useCallback(
     (wx: number, wy: number) => {
@@ -174,6 +184,7 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
 
   // Start with the middle of the tile in the middle of the screen.
   useEffect(() => {
+    if (k === null) return;
     // Intro: start zoomed out and ease in to the resting zoom (Palmer's load).
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -225,7 +236,7 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
       cancelAnimationFrame(raf.current);
       cancelAnimationFrame(loopRaf.current);
     };
-  }, [apply, centreOn, reveal]);
+  }, [apply, centreOn, reveal, k, TILE_W, TILE_H]);
 
   // Trackpad / wheel pans; pinch (ctrl+wheel) zooms. Needs a non-passive listener.
   useEffect(() => {
@@ -315,11 +326,11 @@ export function ExploreField({ visible }: { visible: Set<string> }) {
           className="absolute left-0 top-0 origin-top-left"
           style={{ width: TILE_W * 3, height: TILE_H * 3 }}
         >
-          {[0, 1, 2].flatMap((ty) =>
+          {k !== null && [0, 1, 2].flatMap((ty) =>
             [0, 1, 2].flatMap((tx) =>
               PRODUCTS.map((p, i) => {
-                const s = slot(i);
-                const w = BASE_W * artScale(p) * 1.25;
+                const s = slot(i, kk);
+                const w = BASE_W * artScale(p) * 1.25 * pieceK;
                 const primary = tx === 1 && ty === 1;
                 const on = visible.has(p.slug);
                 const h = w / p.ratio;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Collection, Product } from "@/lib/data";
 import { artScale, ProductArt } from "./ProductArt";
 
@@ -23,6 +23,7 @@ export function CollectionCard({
   const raf = useRef(0);
   const press = useRef<{ id: number; x: number } | null>(null);
   const moved = useRef(false);
+  const [idx, setIdx] = useState(0);
 
   const limit = useCallback(() => {
     const el = frame.current;
@@ -37,26 +38,28 @@ export function CollectionCard({
     x.current = Math.max(min - 60, Math.min(60, x.current));
     if (track.current)
       track.current.style.transform = `translate3d(${x.current}px,0,0)`;
-  }, [limit]);
+    const w = frame.current?.clientWidth || 1;
+    setIdx(Math.max(0, Math.min(products.length - 1, Math.round(-x.current / w))));
+  }, [limit, products.length]);
 
+  // Glide to the nearest piece, using the release velocity to pick it.
   const settle = useCallback(() => {
-    const min = limit();
+    const w = frame.current?.clientWidth || 1;
+    const last = products.length - 1;
+    const target =
+      -Math.max(0, Math.min(last, Math.round(-(x.current + vel.current * 12) / w))) * w;
     const step = () => {
-      vel.current *= 0.93;
-      x.current += vel.current;
-      const over =
-        x.current > 0 ? x.current : x.current < min ? x.current - min : 0;
-      if (over) {
-        x.current -= over * 0.18; // spring back into range
-        vel.current *= 0.6;
-      }
+      x.current += (target - x.current) * 0.12;
       apply();
-      if (Math.abs(vel.current) > 0.15 || Math.abs(over) > 0.5) {
+      if (Math.abs(target - x.current) > 0.5) {
         raf.current = requestAnimationFrame(step);
+      } else {
+        x.current = target;
+        apply();
       }
     };
     raf.current = requestAnimationFrame(step);
-  }, [apply, limit]);
+  }, [apply, products.length]);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
@@ -159,7 +162,28 @@ export function CollectionCard({
         </button>
 
         {n > 1 && (
-          <span className="pointer-events-none absolute bottom-[15px] right-[15px] flex translate-y-12 items-center gap-[6px] rounded-full px-2 py-[6px] text-[14px] font-light opacity-0 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 md:text-[1rem]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute bottom-[18px] left-[18px] flex items-center gap-3 md:bottom-[1.25rem] md:left-[1.25rem]"
+          >
+            <span className="label tabular-nums text-muted">
+              {String(idx + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+            </span>
+            <span className="flex gap-1.5">
+              {products.map((p, i) => (
+                <span
+                  key={p.slug}
+                  className={`h-[3px] rounded-full bg-ink transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    i === idx ? "w-6 opacity-100" : "w-2 opacity-25"
+                  }`}
+                />
+              ))}
+            </span>
+          </div>
+        )}
+
+        {n > 1 && (
+          <span className="pointer-events-none absolute bottom-[15px] right-[15px] flex translate-y-12 items-center gap-[6px] rounded-full px-2 py-[6px] text-[14px] font-light opacity-0 transition duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 md:text-[1rem]">
             <svg
               width="15"
               height="15"
@@ -171,7 +195,8 @@ export function CollectionCard({
             >
               <path d="M7.5 1v13M1 7.5h13M7.5 1 5.8 2.7M7.5 1l1.7 1.7M7.5 14l-1.7-1.7M7.5 14l1.7-1.7M1 7.5l1.7-1.7M1 7.5l1.7 1.7M14 7.5l-1.7-1.7M14 7.5l-1.7 1.7" />
             </svg>
-            Drag for more
+            <span className="[@media(hover:none)]:hidden">Drag for more</span>
+            <span className="hidden [@media(hover:none)]:inline">Swipe</span>
           </span>
         )}
       </div>

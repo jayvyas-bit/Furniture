@@ -475,7 +475,7 @@ export function CollectionBrowser({
             ref={hero}
             className="px-5 pb-12 pt-28 md:px-[1.25rem] md:pb-[2.84rem] md:pt-[13.47rem]"
           >
-            <h1 className="display -ml-[0.5rem] max-w-[14ch] text-[clamp(52px,17vw,88px)] leading-[0.9] tracking-[-0.04em] md:ml-[-0.7rem] md:max-w-none md:text-[10rem] !tracking-[-0.04em]">
+            <h1 className="display -ml-[0.5rem] max-w-[14ch] text-[clamp(52px,17vw,88px)] leading-[0.9] tracking-[-0.04em] md:ml-[-0.7rem] md:max-w-none md:text-[clamp(44px,6.6vw,8rem)] !tracking-[-0.04em]">
               <span
                 className="reveal-line"
                 style={{ "--d": "0ms" } as React.CSSProperties}
@@ -505,7 +505,7 @@ export function CollectionBrowser({
 
           <section aria-label="Products" className="px-5 pb-32 md:px-[1.25rem]">
             {!empty && (
-              <ul className="grid grid-cols-1 gap-x-5 gap-y-14 sm:grid-cols-2 md:gap-x-[1rem] md:gap-y-[3rem] lg:grid-cols-3">
+              <ul className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 md:gap-x-[1rem] md:gap-y-[3rem] lg:grid-cols-3">
                 {groups.map(({ collection, products }, gi) => (
                   <li
                     key={collection.slug}
@@ -702,7 +702,7 @@ export function CollectionBrowser({
             }}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className={`focus-ring grid h-9 w-9 shrink-0 place-items-center border border-ink bg-ink text-paper transition-[border-radius] duration-500 md:h-[3.333rem] md:w-[3.333rem] ${
+            className={`focus-ring grid h-11 w-11 shrink-0 place-items-center border border-ink bg-ink text-paper transition-[border-radius] duration-500 md:h-[3.333rem] md:w-[3.333rem] ${
               menuOpen ? "rounded-full" : "rounded-[4px] md:rounded-[0.25rem]"
             }`}
           >
@@ -723,7 +723,7 @@ export function CollectionBrowser({
                     <Link
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
-                      className="focus-ring group/l flex h-9 items-center rounded-[4px] bg-ink px-3 text-[12px] font-normal text-paper md:h-[3.333rem] md:rounded-[0.25rem] md:px-[1rem] md:text-[1rem]"
+                      className="focus-ring group/l flex h-11 items-center rounded-[4px] bg-ink px-3 text-[12px] font-normal text-paper md:h-[3.333rem] md:rounded-[0.25rem] md:px-[1rem] md:text-[1rem]"
                     >
                       <span
                         className={`h-[0.375rem] rounded-full bg-paper transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${

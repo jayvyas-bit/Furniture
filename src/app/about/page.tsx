@@ -81,7 +81,7 @@ export default function AboutPage() {
         {/* Process: sticky image, scrolling steps */}
         <section className="mt-24 grid gap-10 md:mt-[9rem] lg:grid-cols-[1fr_1.1fr] lg:gap-[1.25rem]">
           <div className="lg:sticky lg:top-[8rem] lg:self-start">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[9px] border border-line lg:aspect-auto lg:h-[calc(100svh-12rem)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[9px] lg:aspect-auto lg:h-[calc(100svh-12rem)]">
               <img
                 src="/about/bed.webp"
                 alt="A made-to-order bed in a quiet bedroom"
@@ -117,7 +117,7 @@ export default function AboutPage() {
           <ul className="grid gap-8 md:grid-cols-3 md:gap-[1.25rem]">
             {MATERIALS.map((m, i) => (
               <li key={m.name} className="sd-rise" style={{ ["--i" as string]: i }}>
-                <div className="group relative aspect-[3/2] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 hover:border-ink">
+                <div className="group relative aspect-[3/2] overflow-hidden rounded-[9px]">
                   <img
                     src={m.img}
                     alt={`${m.name}, close up`}
@@ -138,7 +138,7 @@ export default function AboutPage() {
         {/* Visit */}
         <section className="mt-24 grid items-end gap-10 md:mt-[9rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
           <div className="sd-clip">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[9px] border border-line">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[9px]">
               <img
                 src="/about/round-table.webp"
                 alt="A round dining table in the showroom"

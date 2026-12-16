@@ -84,20 +84,20 @@ export function ProductHero({
       <div className="lg:px-[3rem] lg:pt-4">
         <nav aria-label="Breadcrumb" className="label text-muted">
           (
-          <Link href="/collections" className="focus-ring hover:text-ink">
+          <Link href="/collections" className="focus-ring inline-block py-3 hover:text-ink md:py-0">
             Collection
           </Link>{" "}
           /{" "}
           <Link
             href={`/collections?collection=${product.collection}`}
-            className="focus-ring hover:text-ink"
+            className="focus-ring inline-block py-3 hover:text-ink md:py-0"
           >
             {collection?.name}
           </Link>
           )
         </nav>
 
-        <h1 className="display mt-6 text-[clamp(48px,7vw,8rem)]">
+        <h1 className="display mt-6 text-[clamp(44px,6.6vw,8rem)] leading-[0.98]">
           {product.name}
         </h1>
         <p className="mt-6 max-w-md text-[17px] text-muted">

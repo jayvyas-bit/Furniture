@@ -19,7 +19,7 @@ export function LegalPage({
   return (
     <div className="px-5 pt-24 pb-8 md:px-[1.25rem] md:pt-[8rem]">
       <p className="label text-muted">({label})</p>
-      <h1 className="display mt-6 text-[clamp(48px,9vw,11rem)]">
+      <h1 className="display mt-6 text-[clamp(44px,6.6vw,8rem)] leading-[0.98]">
         <span className="reveal-line">
           <span>{title}</span>
         </span>

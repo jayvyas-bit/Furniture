@@ -69,9 +69,8 @@ export default function Home() {
           </div>
           <div className="flex flex-col gap-8">
             <p className="text-[17px] text-muted">
-              <span className="md:block md:whitespace-nowrap">Calm, sculptural pieces in solid walnut, honed stone </span>
-              <span className="md:block md:whitespace-nowrap">and heavy linen. Each one is made to order and </span>
-              <span className="md:block md:whitespace-nowrap">adjusted to the room it is going to.</span>
+              <span className="lg:block lg:whitespace-nowrap">Calm, sculptural pieces in solid walnut, honed stone and heavy linen. </span>
+              <span className="lg:block lg:whitespace-nowrap">Each one is made to order and adjusted to the room it is going to.</span>
             </p>
             <div>
               <Link
@@ -87,7 +86,7 @@ export default function Home() {
         <Link
           href={`/products/${hero.slug}`}
           aria-label={`${hero.name}, ${hero.materials.join(" and ")}`}
-          className="focus-ring group relative isolate block aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 hover:border-ink lg:aspect-auto"
+          className="focus-ring group relative isolate block aspect-[4/5] overflow-hidden rounded-[9px] lg:aspect-auto"
         >
           <Photo p={hero} className="transform-gpu [backface-visibility:hidden] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.03]" />
           <span className="absolute bottom-4 left-4 text-[13px] text-white">
@@ -100,12 +99,21 @@ export default function Home() {
 
       {/* Facts: quiet and factual */}
       <section className="mt-20 md:mt-[7rem]">
-        <ul className="sd-rise grid grid-cols-2 gap-y-8 border-t border-line pt-8 md:grid-cols-4 md:gap-[1.25rem]">
+        <ul className="sd-rise grid grid-cols-2 border-y border-line md:grid-cols-4">
           {FACTS.map(([a, b], i) => (
-            <li key={a}>
-              <p className="label mb-10 text-muted md:mb-[3.5rem]">(0{i + 1})</p>
-              <p className="display text-[clamp(22px,2.2vw,2.6rem)]">{a}</p>
-              <p className="label mt-2 text-muted">({b})</p>
+            <li
+              key={a}
+              className={`flex flex-col justify-between gap-10 py-6 pr-4 md:gap-[4.5rem] md:py-8 md:pr-6 ${
+                i % 2 === 1 ? "pl-4 max-md:border-l max-md:border-line" : ""
+              } ${i >= 2 ? "max-md:border-t max-md:border-line" : ""} ${
+                i > 0 ? "md:border-l md:border-line md:pl-6" : ""
+              }`}
+            >
+              <p className="label text-muted">(0{i + 1})</p>
+              <div>
+                <p className="display text-[clamp(22px,2.3vw,2.8rem)] leading-[1]">{a}</p>
+                <p className="label mt-3 text-muted">({b})</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -123,7 +131,7 @@ export default function Home() {
             return (
               <li key={slug} className={`sd-rise ${offset}`} style={{ ["--i" as string]: i }}>
                 <Link href={`/products/${p.slug}`} className="focus-ring group block">
-                  <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
+                  <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[9px]">
                     <Photo p={p} className="transform-gpu [backface-visibility:hidden] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:scale-[1.03]" />
                   </div>
                   <div className="mt-3 flex items-baseline justify-between gap-4 text-[18px] leading-[1.4]">
@@ -148,7 +156,7 @@ export default function Home() {
             const p = bySlug(c.slug);
             return (
               <li key={c.name} className="sd-rise" style={{ ["--i" as string]: i }}>
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[9px] border border-line">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[9px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={p.room!}
@@ -175,7 +183,7 @@ export default function Home() {
             return (
               <li key={c.slug} className="sd-rise" style={{ ["--i" as string]: i }}>
                 <Link href={`/collections?collection=${c.slug}`} className="focus-ring group block">
-                  <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
+                  <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[9px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={p.room!}
@@ -200,17 +208,34 @@ export default function Home() {
       </section>
 
       {/* Closing */}
-      <section className="mt-24 pb-8 md:mt-[9rem]">
+      <section className="mt-24 border-t border-line pb-8 pt-8 md:mt-[9rem]">
         <p className="label text-muted">(Contact)</p>
-        <h2 className="sd-rise display mt-6 max-w-[14ch] text-[clamp(44px,8vw,9rem)]">
-          Tell us about <span className="serif">your</span> room.
-        </h2>
-        <Link
-          href="/contact"
-          className="focus-ring magnetic mt-10 inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85"
-        >
-          Get in touch
-        </Link>
+        <div className="mt-10 grid gap-12 md:mt-16 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-16">
+          <h2 className="sd-rise display text-[clamp(44px,7.4vw,8.5rem)] leading-[0.98]">
+            Tell us about
+            <br />
+            <span className="serif">your</span> room.
+          </h2>
+          <div className="sd-rise w-full max-w-[30rem] lg:pb-3 lg:justify-self-end">
+            <p className="text-[clamp(16px,1.2vw,19px)] leading-relaxed text-muted">
+              Share the space, the sizes and the finish you have in mind. We reply within two working days with a first drawing and a lead time.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="focus-ring magnetic inline-flex min-h-11 items-center rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85"
+              >
+                Get in touch
+              </Link>
+              <Link
+                href="/collections"
+                className="focus-ring inline-flex min-h-11 items-center rounded-full border border-ink/25 px-7 text-[15px] transition hover:border-ink"
+              >
+                Browse collections
+              </Link>
+            </div>
+          </div>
+        </div>
       </section>
     </div>
   );
