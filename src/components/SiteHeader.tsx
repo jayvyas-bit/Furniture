@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BRAND } from "@/lib/data";
 import { NAV } from "@/lib/nav";
 import { ThemeToggle } from "./ThemeToggle";
@@ -12,6 +12,22 @@ import { ThemeToggle } from "./ThemeToggle";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const [overFooter, setOverFooter] = useState(false);
+
+  // Fade the fixed logo and menu away once the footer reaches the top of the
+  // viewport, so they never float over its artwork.
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+    const io = new IntersectionObserver(
+      ([e]) => setOverFooter(e.isIntersecting),
+      { rootMargin: `0px 0px -${Math.max(window.innerHeight - 200, 0)}px 0px` },
+    );
+    io.observe(footer);
+    return () => io.disconnect();
+  }, [pathname]);
+  const hide = overFooter && !open;
+  const fade = `transition-opacity duration-300 ${hide ? "pointer-events-none opacity-0" : ""}`;
   // The collections page brings its own top bar (logo, view controls, menu).
   if (pathname === "/collections") return null;
 
@@ -20,7 +36,9 @@ export function SiteHeader() {
       <Link
         href="/"
         style={{ viewTransitionName: "site-logo" }}
-        className="focus-ring fixed left-5 top-5 z-[60] text-[26px] font-normal leading-none tracking-[-0.04em] md:left-[1.25rem] md:top-[2.3rem] md:text-[2.6rem]"
+        className={`focus-ring ${fade} fixed left-5 top-5 z-[60] text-[26px] font-normal leading-none tracking-[-0.04em] md:left-[1.25rem] md:top-[2.3rem] md:text-[2.6rem]`}
+        aria-hidden={hide || undefined}
+        tabIndex={hide ? -1 : undefined}
       >
         {BRAND.name}
       </Link>
@@ -32,7 +50,7 @@ export function SiteHeader() {
           aria-hidden
         />
       )}
-      <div style={{ viewTransitionName: "site-menu" }} className="fixed right-5 top-[15px] z-[60] md:right-[1.25rem] md:top-[1.93rem]">
+      <div style={{ viewTransitionName: "site-menu" }} className={`${fade} fixed right-5 top-[15px] z-[60] md:right-[1.25rem] md:top-[1.93rem]`} inert={hide}>
         <nav
           aria-label="Primary"
           className="flex flex-row-reverse items-start gap-[3px] md:gap-[0.25rem]"

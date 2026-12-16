@@ -13,9 +13,9 @@ const LINE = {
   vectorEffect: "non-scaling-stroke" as const,
 };
 
-function Sofa({ className }: { className?: string }) {
+function Sofa({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 300 110" aria-hidden className={className}>
+    <svg style={style} viewBox="0 0 300 110" aria-hidden className={className}>
       <g {...LINE}>
         <path d="M30 100V44q0-22 22-22h196q22 0 22 22v56" />
         <path d="M6 100V62q0-16 16-16h8v54" />
@@ -28,9 +28,9 @@ function Sofa({ className }: { className?: string }) {
   );
 }
 
-function FloorLamp({ className }: { className?: string }) {
+function FloorLamp({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 120 300" aria-hidden className={className}>
+    <svg style={style} viewBox="0 0 120 300" aria-hidden className={className}>
       <g {...LINE}>
         <path d="M34 10h52l18 62H16Z" />
         <path d="M60 72v214" />
@@ -41,9 +41,9 @@ function FloorLamp({ className }: { className?: string }) {
   );
 }
 
-function LoungeChair({ className }: { className?: string }) {
+function LoungeChair({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 200 190" aria-hidden className={className}>
+    <svg style={style} viewBox="0 0 200 190" aria-hidden className={className}>
       <g {...LINE}>
         <path d="M44 100q-6-70 30-86 28-10 52 6 22 18 20 80" />
         <path d="M30 104q0-16 16-16h108q16 0 16 16v28H30Z" />
@@ -55,9 +55,9 @@ function LoungeChair({ className }: { className?: string }) {
   );
 }
 
-function SideTable({ className }: { className?: string }) {
+function SideTable({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 150 170" aria-hidden className={className}>
+    <svg style={style} viewBox="0 0 150 170" aria-hidden className={className}>
       <g {...LINE}>
         <ellipse cx="75" cy="30" rx="62" ry="14" />
         <path d="M13 30v8q0 14 62 14t62-14v-8" />
@@ -68,9 +68,9 @@ function SideTable({ className }: { className?: string }) {
   );
 }
 
-function Vase({ className }: { className?: string }) {
+function Vase({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 90 190" aria-hidden className={className}>
+    <svg style={style} viewBox="0 0 90 190" aria-hidden className={className}>
       <g {...LINE}>
         <path d="M34 10h22M36 10v34q-26 20-26 64 0 70 35 78 35-8 35-78 0-44-26-64V10" />
         <path d="M18 100q27 12 54 0" />
@@ -79,9 +79,9 @@ function Vase({ className }: { className?: string }) {
   );
 }
 
-function Monogram({ className }: { className?: string }) {
+function Monogram({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <svg viewBox="0 0 100 140" aria-hidden className={className} preserveAspectRatio="xMinYMax meet">
+    <svg style={style} viewBox="0 0 100 140" aria-hidden className={className} preserveAspectRatio="xMinYMax meet">
       <path
         fillRule="evenodd"
         fill="currentColor"
@@ -105,20 +105,22 @@ export function SiteFooter() {
       <div className="grid gap-10 px-5 pt-10 pb-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,9fr)] lg:gap-[3rem] lg:px-[1.25rem] lg:pt-[3rem]">
         {/* Monogram slab */}
         <div className="flex flex-row items-end gap-6 lg:min-h-[58rem] lg:flex-col lg:items-start lg:justify-end">
-          <Monogram className="h-40 w-auto text-ink md:h-64 lg:h-[50rem] lg:w-full" />
+          <Monogram className="sd-rise h-40 w-auto text-ink md:h-64 lg:h-[50rem] lg:w-full" />
         </div>
 
         <div className="min-w-0">
           {/* Row 1: showroom skyline */}
-          <div className="relative flex h-40 items-end justify-between border-b border-ink px-[4%] text-ink md:h-56 lg:h-[15rem]">
-            <Sofa className="h-[60%] w-auto" />
-            <FloorLamp className="h-[92%] w-auto" />
-            <LoungeChair className="hidden h-[72%] w-auto sm:block" />
+          <div className="relative flex h-40 items-end justify-between px-[4%] text-ink md:h-56 lg:h-[15rem]">
+            <Sofa className="sd-rise h-[60%] w-auto" />
+            <FloorLamp style={{ ["--i" as string]: 1 }} className="sd-rise h-[92%] w-auto" />
+            <LoungeChair style={{ ["--i" as string]: 2 }} className="sd-rise hidden h-[72%] w-auto sm:block" />
+            <span aria-hidden className="sd-line absolute inset-x-0 bottom-0 h-px bg-ink" />
           </div>
 
           {/* Row 2: addresses */}
-          <div className="relative grid gap-8 border-b border-ink py-10 sm:grid-cols-3 lg:px-[8%] lg:py-[4.5rem]">
-            <address className="not-italic">
+          <div className="relative grid gap-8 py-10 sm:grid-cols-3 lg:px-[8%] lg:py-[4.5rem]">
+            <span aria-hidden className="sd-line absolute inset-x-0 bottom-0 h-px bg-ink" />
+            <address className="sd-rise not-italic">
               <h2 className="mb-3 text-[19px] font-normal leading-tight lg:text-[1.6rem]">Atelier</h2>
               <p className="text-[15px] leading-relaxed">
                 12 Placeholder Lane
@@ -127,20 +129,20 @@ export function SiteFooter() {
                 <br />
                 <a href="mailto:hello@example.com" className={textLink}>hello@example.com</a>
                 <br />
-                +00 000 000 000
+                +00 000 000 0000
               </p>
             </address>
-            <div>
+            <div className="sd-rise" style={{ ["--i" as string]: 1 }}>
               <h2 className="mb-3 text-[19px] font-normal leading-tight lg:text-[1.6rem]">Workshop</h2>
               <p className="text-[15px] leading-relaxed">
                 Made to order, by hand.
                 <br />
-                Lead time 8 to 12 weeks.
+                Lead time 10 to 14 weeks.
                 <br />
                 Delivered and placed in your home.
               </p>
             </div>
-            <div>
+            <div className="sd-rise" style={{ ["--i" as string]: 2 }}>
               <h2 className="mb-3 text-[19px] font-normal leading-tight lg:text-[1.6rem]">Visit</h2>
               <p className="text-[15px] leading-relaxed">
                 By appointment
@@ -153,9 +155,10 @@ export function SiteFooter() {
           </div>
 
           {/* Row 3: navigation */}
-          <div className="relative grid gap-8 border-b border-ink pt-10 lg:min-h-[17rem] lg:grid-cols-[1fr_auto] lg:px-[8%]">
+          <div className="relative grid gap-8 pt-10 lg:min-h-[17rem] lg:grid-cols-[1fr_auto] lg:px-[8%]">
+            <span aria-hidden className="sd-line absolute inset-x-0 bottom-0 h-px bg-ink" />
             <div className="flex flex-col gap-10 pb-2 sm:flex-row sm:gap-16 lg:pb-[2.5rem]">
-              <nav aria-label="Footer">
+              <nav aria-label="Footer" className="sd-rise">
                 <ul>
                   {NAV.map((n) => (
                     <li key={n.href}>
@@ -166,7 +169,7 @@ export function SiteFooter() {
                   ))}
                 </ul>
               </nav>
-              <div className="grid grid-cols-2 gap-x-10 text-[15px]">
+              <div className="sd-rise grid grid-cols-2 gap-x-10 text-[15px]" style={{ ["--i" as string]: 1 }}>
                 <ul>
                   {COLLECTIONS.map((c) => (
                     <li key={c.slug}>
@@ -184,8 +187,8 @@ export function SiteFooter() {
               </div>
             </div>
             <div className="flex h-36 items-end justify-end gap-8 text-ink md:h-44 lg:h-full lg:min-h-[11rem]">
-              <Vase className="hidden h-[55%] w-auto sm:block" />
-              <SideTable className="h-[78%] w-auto" />
+              <Vase className="sd-rise hidden h-[55%] w-auto sm:block" />
+              <SideTable style={{ ["--i" as string]: 1 }} className="sd-rise h-[78%] w-auto" />
             </div>
           </div>
 
@@ -203,7 +206,11 @@ export function SiteFooter() {
                 Back to top <span aria-hidden className="ml-1.5">↑</span>
               </a>
             </div>
-            <p className="text-ink/80">© {BRAND.name}. Placeholder content.</p>
+            <div className="flex flex-wrap items-center gap-x-2 text-ink/80">
+              <Link href="/privacy" className="focus-ring inline-flex min-h-11 items-center px-2 underline decoration-ink/40 underline-offset-4 hover:decoration-ink">Privacy</Link>
+              <Link href="/terms" className="focus-ring inline-flex min-h-11 items-center px-2 underline decoration-ink/40 underline-offset-4 hover:decoration-ink">Terms</Link>
+              <p className="px-2">© {BRAND.name}</p>
+            </div>
           </div>
         </div>
       </div>
