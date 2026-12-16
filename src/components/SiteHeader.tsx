@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { BRAND } from "@/lib/data";
 import { NAV } from "@/lib/nav";
 import { ThemeToggle } from "./ThemeToggle";
+import { SoundToggle } from "./SoundToggle";
+import { playSound } from "@/lib/sound";
 
 // Same top bar as the collections page: big logo top-left, black square menu
 // button top-right that unfolds into black pills.
@@ -57,7 +59,10 @@ export function SiteHeader() {
         >
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => {
+              playSound(open ? "close" : "open");
+              setOpen((v) => !v);
+            }}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             className={`focus-ring grid h-9 w-9 shrink-0 place-items-center border border-ink bg-ink text-paper transition-[border-radius] duration-500 md:h-[3.333rem] md:w-[3.333rem] ${
@@ -105,6 +110,9 @@ export function SiteHeader() {
               })}
               <li style={{ animation: "menu-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 220ms backwards" }}>
                 <ThemeToggle />
+              </li>
+              <li style={{ animation: "menu-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 275ms backwards" }}>
+                <SoundToggle />
               </li>
             </ul>
           )}

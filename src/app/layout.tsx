@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CursorLight } from "@/components/CursorLight";
 import { Magnetic } from "@/components/Magnetic";
+import { SoundEvents } from "@/components/SoundEvents";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <CursorLight />
         <Magnetic />
+        <SoundEvents />
       </body>
     </html>
   );

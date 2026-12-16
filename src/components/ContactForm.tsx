@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { playSound } from "@/lib/sound";
 
 const field =
   "focus-ring w-full border-0 border-b border-line bg-transparent py-3 text-[17px] text-ink outline-none transition-colors duration-500 placeholder:text-muted/70 hover:border-ink focus:border-ink";
@@ -40,6 +41,7 @@ export function ContactForm({ pieces }: { pieces: string[] }) {
       });
       if (!res.ok) throw new Error((await res.json()).error ?? "");
       setSent(true);
+      playSound("sent");
     } catch (err) {
       setError((err as Error).message || "We could not send that. Please try again.");
     } finally {
