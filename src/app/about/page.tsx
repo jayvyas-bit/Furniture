@@ -77,14 +77,14 @@ export default function AboutPage() {
 
         {/* Principles */}
         <section className="mt-16 md:mt-[6rem]">
-          <p className="sd-rise display sd-words max-w-[22ch] text-[clamp(30px,4.2vw,5.4rem)] leading-[1.02]">
+          <h2 className="sd-rise display sd-words max-w-[22ch] text-[clamp(30px,4.2vw,5.4rem)] leading-[1.02]">
             <Words text="We believe a home is calmer with fewer, better things." />
-          </p>
+          </h2>
           <ul className="mt-14 grid gap-8 border-t border-line pt-8 md:grid-cols-3 md:gap-[1.25rem]">
             {PRINCIPLES.map(([t, b], i) => (
               <li key={t} className="sd-rise" style={{ ["--i" as string]: i }}>
                 <p className="label text-muted">(0{i + 1})</p>
-                <h2 className="mt-3 text-[22px] font-light tracking-[-0.03em]">{t}</h2>
+                <h3 className="mt-3 text-[22px] font-light tracking-[-0.03em]">{t}</h3>
                 <p className="mt-2 max-w-xs text-[15px] text-muted">{b}</p>
               </li>
             ))}
@@ -98,39 +98,46 @@ export default function AboutPage() {
               <img
                 src="/about/bed.webp"
                 alt="A made-to-order bed in a quiet bedroom"
+                width={1000}
+                height={1250}
                 loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
             <p className="label mt-3 text-muted">(From drawing to the room)</p>
           </div>
           <div>
-            <p className="label mb-8 border-t border-line pt-8 text-muted">(How we work)</p>
+            <h2 className="label mb-8 border-t border-line pt-8 font-normal text-muted">(How we work)</h2>
             <ol>
               {PROCESS.map((s) => (
                 <li key={s.n} className="sd-rise border-b border-line py-8 md:py-[3rem]">
                   <div className="flex items-baseline gap-6">
                     <span className="label text-muted">({s.n})</span>
-                    <h2 className="display text-[clamp(36px,4.6vw,6rem)]">{s.title}</h2>
+                    <h3 className="display text-[clamp(36px,4.6vw,6rem)]">{s.title}</h3>
                   </div>
                   <p className="mt-4 max-w-md text-[17px] text-muted lg:ml-[3.2rem]">{s.body}</p>
                 </li>
               ))}
             </ol>
+            <p className="label mt-6 text-muted">(Typically 10 to 14 weeks, from approved drawing to delivery)</p>
           </div>
         </section>
 
         {/* Materials: close-up crops */}
         <section className="mt-24 md:mt-[9rem]">
-          <p className="label mb-8 text-muted">(Materials)</p>
+          <h2 className="label mb-8 font-normal text-muted">(Materials)</h2>
           <ul className="grid gap-8 md:grid-cols-3 md:gap-[1.25rem]">
             {MATERIALS.map((m, i) => (
               <li key={m.name} className="sd-rise" style={{ ["--i" as string]: i }}>
-                <div className="group relative aspect-[3/4] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 hover:border-ink">
+                <div className="group relative aspect-[3/2] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 hover:border-ink">
                   <img
                     src={m.img}
                     alt={`${m.name}, close up`}
+                    width={1148}
+                    height={766}
                     loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.04]"
                   />
                 </div>
@@ -148,7 +155,10 @@ export default function AboutPage() {
               <img
                 src="/about/round-table.webp"
                 alt="A round dining table in the showroom"
+                width={1200}
+                height={900}
                 loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
@@ -161,6 +171,12 @@ export default function AboutPage() {
             <p className="mt-4 max-w-sm text-[15px] text-muted">
               By appointment, with tea and no pressure. Bring a photo of your space.
             </p>
+            <Link
+              href="/contact?intent=viewing"
+              className="focus-ring magnetic mt-8 inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
+            >
+              Book a viewing
+            </Link>
           </div>
         </section>
 
@@ -174,7 +190,7 @@ export default function AboutPage() {
             href="/contact"
             className="focus-ring magnetic mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
           >
-            Book a viewing <span aria-hidden className="pill-arrow">→</span>
+            Get in touch
           </Link>
         </section>
       </div>

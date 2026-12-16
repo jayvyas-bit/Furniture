@@ -50,11 +50,12 @@ export function AboutHero() {
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center">
-        <div className="reveal-card relative z-10 mb-[7svh] w-[66vw] md:mb-[5svh] md:w-[min(38vw,62svh)]" style={{ ["--d" as string]: "250ms" }}>
+        <div className="reveal-card relative z-10 mb-[calc(7svh+3.5rem)] w-[62vw] sm:mb-[7svh] sm:w-[66vw] md:mb-[5svh] md:w-[min(38vw,62svh)]" style={{ ["--d" as string]: "250ms" }}>
           <img
             aria-hidden
             alt=""
             src={chair.image!.replace("/products/", "/products/shadows/")}
+            loading="eager"
             draggable={false}
             className="absolute left-0 top-0 block h-auto w-full max-w-none select-none"
           />
@@ -64,6 +65,8 @@ export function AboutHero() {
             width={Math.round(chair.ratio * 1000)}
             height={1000}
             draggable={false}
+            loading="eager"
+            fetchPriority="high"
             className="relative block h-auto w-full select-none"
           />
         </div>
@@ -75,11 +78,19 @@ export function AboutHero() {
           Made slowly, to be kept.
         </h1>
         <div className="mt-4 border-t border-ink pt-3 text-[14px]">
-          <a href="#about-intro" className="focus-ring hover:underline underline-offset-4">
+          <a href="#about-intro" className="focus-ring -my-3 inline-block py-3 hover:underline underline-offset-4">
             How we make it <span aria-hidden>↓</span>
           </a>
         </div>
       </div>
+
+      {/* Mobile: the invitation card is hidden, so offer the booking directly */}
+      <Link
+        href="/contact?intent=viewing"
+        className="focus-ring pointer-events-auto absolute bottom-6 left-1/2 z-20 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-6 text-[14px] text-paper sm:hidden"
+      >
+        Book a viewing
+      </Link>
 
       {/* Bottom right: invitation card */}
       <Link
@@ -91,11 +102,12 @@ export function AboutHero() {
             key={p.slug}
             src={p.room ?? p.image}
             alt=""
+            loading="lazy"
             className="film-frame absolute inset-0 h-full w-full object-cover"
             style={{ animationDelay: `${i * 4}s` }}
           />
         ))}
-        <span aria-hidden className="absolute inset-0 bg-black/40" />
+        <span aria-hidden className="absolute inset-0 bg-black/55" />
         <span className="relative flex min-h-[14rem] flex-col justify-between gap-6 p-4 text-[15px] leading-snug text-white">
           <span className="flex items-center justify-between gap-3">
             <span className="label flex items-center gap-2 text-white/80">

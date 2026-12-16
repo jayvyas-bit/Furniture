@@ -78,7 +78,7 @@ export default function Home() {
                 href="/collections"
                 className="focus-ring magnetic inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
               >
-                Explore the collection <span aria-hidden className="pill-arrow">→</span>
+                Explore the collection
               </Link>
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function Home() {
           href="/contact"
           className="focus-ring magnetic mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
         >
-          Get in touch <span aria-hidden className="pill-arrow">→</span>
+          Get in touch
         </Link>
       </section>
     </div>

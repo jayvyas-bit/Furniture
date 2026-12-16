@@ -137,7 +137,7 @@ export function ProductHero({
               href={`/contact?piece=${encodeURIComponent(product.name)}&intent=enquiry`}
               className="focus-ring magnetic inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-7 text-[15px] text-paper transition hover:opacity-85"
             >
-              Enquire <span aria-hidden className="pill-arrow">→</span>
+              Enquire
             </Link>
           </div>
           <p className="mt-4 text-[13px] text-muted">
