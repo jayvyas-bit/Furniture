@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { brandFont, serifFont } from "@/lib/fonts";
 import { BRAND } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CursorLight } from "@/components/CursorLight";
@@ -8,7 +9,14 @@ import { Magnetic } from "@/components/Magnetic";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} — ${BRAND.tagline}`,
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${BRAND.name} — ${BRAND.tagline}`, template: `%s — ${BRAND.name}` },
+  openGraph: {
+    siteName: BRAND.name,
+    type: "website",
+    images: [{ url: "/products/rooms/sela-sofa.webp", alt: "The Sela Sofa in a softly lit room" }],
+  },
+  twitter: { card: "summary_large_image" },
   description:
     "Considered furniture and home decor, made to order and personalised for your home.",
 };

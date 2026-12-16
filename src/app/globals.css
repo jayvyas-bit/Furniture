@@ -377,7 +377,7 @@ img.tile-room { opacity: 0; transition: opacity 0.7s ease, transform 1.2s cubic-
     @keyframes sd-rise { from { opacity: 0; transform: translateY(2.5rem); } to { opacity: 1; transform: none; } }
     @keyframes sd-clip { from { clip-path: inset(9% 7% 0 7% round 9px); } to { clip-path: inset(0 round 9px); } }
     @keyframes sd-par { from { translate: 0 -5%; } to { translate: 0 5%; } }
-    @keyframes sd-word { from { opacity: 0.16; } to { opacity: 1; } }
+    @keyframes sd-word { from { opacity: 0.3; } to { opacity: 1; } }
     @keyframes sd-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @keyframes sd-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 

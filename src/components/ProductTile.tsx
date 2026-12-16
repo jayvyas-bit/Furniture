@@ -51,7 +51,7 @@ export function ProductTile({ product }: { product: Product }) {
         </div>
 
         <div className="mt-2.5 flex items-baseline justify-between gap-4 text-[18px] leading-[1.4]">
-          <h3 className="font-light tracking-[-0.03em]">{product.name}</h3>
+          <h2 className="font-light tracking-[-0.03em]">{product.name}</h2>
           <span className="font-light capitalize">{product.type}</span>
         </div>
       </Link>

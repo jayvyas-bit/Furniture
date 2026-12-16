@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PRODUCTS } from "@/lib/data";
+import { BRAND, PRODUCTS } from "@/lib/data";
+import { SITE_URL } from "@/lib/site";
 import { specsFor } from "@/lib/specs";
 import { ProductHero } from "@/components/ProductHero";
 import { ProductTile } from "@/components/ProductTile";
@@ -15,7 +16,14 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const product = PRODUCTS.find((p) => p.slug === slug);
-  return product ? { title: product.name, description: product.summary } : {};
+  if (!product) return {};
+  const img = product.room ?? product.image;
+  return {
+    title: product.name,
+    description: product.summary,
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: { title: product.name, description: product.summary, images: [{ url: img, alt: product.name }] },
+  };
 }
 
 export default function ProductPage(props: PageProps<"/products/[slug]">) {
@@ -58,8 +66,24 @@ async function ProductDetails({
     3,
   );
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.summary,
+    category: product.type,
+    material: product.materials.join(", "),
+    image: [product.room, product.image].filter(Boolean).map((u) => `${SITE_URL}${u}`),
+    brand: { "@type": "Brand", name: BRAND.name },
+    url: `${SITE_URL}/products/${product.slug}`,
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <ProductHero product={product} specs={specsFor(product)} />
 
       <section
