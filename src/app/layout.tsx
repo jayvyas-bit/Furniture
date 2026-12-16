@@ -21,8 +21,8 @@ export const metadata: Metadata = {
     "Considered furniture and home decor, made to order and personalised for your home.",
 };
 
-// Runs before first paint so the saved / system theme never flashes.
-const THEME_INIT = `try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
+// Runs before first paint. Light by default; only a saved choice of dark overrides it.
+const THEME_INIT = `try{var t=localStorage.getItem("theme");if(t!=="dark")t="light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
