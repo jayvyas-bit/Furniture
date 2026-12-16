@@ -1,8 +1,8 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { COLLECTIONS, MATERIAL_TONE, PRODUCTS, type Material } from "@/lib/data";
+import { BRAND } from "@/lib/data";
 import { Words } from "@/components/Words";
-import { artScale, ProductArt } from "@/components/ProductArt";
 import { AboutHero } from "@/components/AboutHero";
 
 export const metadata: Metadata = {
@@ -34,22 +34,28 @@ const PROCESS = [
   },
 ];
 
-const MATERIALS: { name: Material; note: string; piece: string }[] = [
+const MATERIALS = [
   {
     name: "Walnut",
-    piece: "kora-sideboard",
+    img: "/about/walnut.webp",
     note: "Slow-grown, hand-selected boards. Oiled, never lacquered, so it deepens with age.",
   },
   {
     name: "Stone",
-    piece: "dune-coffee-table",
+    img: "/about/stone.webp",
     note: "Honed travertine with a soft, quiet grain. Each slab is cut and matched in the studio.",
   },
   {
     name: "Linen",
-    piece: "tola-lounge-chair",
+    img: "/about/linen.webp",
     note: "Heavy, textured weaves in warm neutrals. Loose-woven, breathable and made to be lived on.",
   },
+];
+
+const PRINCIPLES = [
+  ["Fewer, better", "A calmer home has fewer things in it, chosen well."],
+  ["Honest making", "Visible joinery, oiled finishes, nothing hidden."],
+  ["Made to be kept", "Repairable, refinishable, built to be passed on."],
 ];
 
 export default function AboutPage() {
@@ -57,136 +63,120 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <div className="px-5 md:px-[1.25rem]">
-      {/* Intro */}
-      <section id="about-intro" className="mt-20 grid scroll-mt-24 gap-10 md:mt-[8rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
-        <p className="label text-muted">(About)</p>
-        <p className="max-w-md text-[17px] text-muted lg:px-[3rem]">
-          Aurelle is a small atelier making furniture and decor to order. We
-          design calm, sculptural pieces in solid wood, stone and linen, and
-          adjust each one to the home it is going to.
-        </p>
-      </section>
+        {/* Intro */}
+        <section id="about-intro" className="mt-20 grid scroll-mt-24 gap-10 md:mt-[8rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
+          <p className="label text-muted">(The atelier)</p>
+          <div className="lg:px-[3rem]">
+            <p className="max-w-md text-[17px] text-muted">
+              {BRAND.name} is a small atelier making furniture and decor to
+              order. We design calm, sculptural pieces in solid wood, stone and
+              linen, and adjust each one to the home it is going to.
+            </p>
+          </div>
+        </section>
 
-      {/* Image */}
-      <section className="sd-clip mt-10 md:mt-[4rem]">
-        <div className="sd-parent relative aspect-[4/5] overflow-hidden spot rounded-[9px] border border-line md:aspect-[16/8]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/products/rooms/sela-sofa.webp"
-            alt="The Sela Sofa in linen and walnut, in a softly lit room"
-            className="sd-par absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover object-[50%_50%]"
-          />
-        </div>
-        <p className="label mt-3 text-muted">(Sela Sofa, Linen &amp; Walnut)</p>
-      </section>
+        {/* Principles */}
+        <section className="mt-16 md:mt-[6rem]">
+          <p className="sd-rise display sd-words max-w-[22ch] text-[clamp(30px,4.2vw,5.4rem)] leading-[1.02]">
+            <Words text="We believe a home is calmer with fewer, better things." />
+          </p>
+          <ul className="mt-14 grid gap-8 border-t border-line pt-8 md:grid-cols-3 md:gap-[1.25rem]">
+            {PRINCIPLES.map(([t, b], i) => (
+              <li key={t} className="sd-rise" style={{ ["--i" as string]: i }}>
+                <p className="label text-muted">(0{i + 1})</p>
+                <h2 className="mt-3 text-[22px] font-light tracking-[-0.03em]">{t}</h2>
+                <p className="mt-2 max-w-xs text-[15px] text-muted">{b}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      {/* Philosophy */}
-      <section className="mt-24 grid gap-8 md:mt-[9rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
-        <p className="label text-muted">(Philosophy)</p>
-        <p className="display sd-words text-[clamp(28px,3.4vw,4rem)] leading-[1.05] lg:px-[3rem]">
-          <Words text="We believe a home is calmer with fewer, better things. Pieces that are quiet in shape, generous in scale and honest about how they are made." />
-        </p>
-      </section>
-
-      {/* Process */}
-      <section className="mt-24 md:mt-[9rem]">
-        <p className="label mb-8 border-t border-line pt-8 text-muted">
-          (How we work)
-        </p>
-        <ol className="grid gap-px">
-          {PROCESS.map((s) => (
-            <li
-              key={s.n}
-              className="sd-rise grid gap-3 border-b border-line py-8 md:grid-cols-[1.25fr_1fr] md:gap-[1.25rem] md:py-[2.5rem]"
-            >
-              <div className="flex items-baseline gap-6">
-                <span className="label text-muted">({s.n})</span>
-                <h2 className="display text-[clamp(32px,4.4vw,5.5rem)]">
-                  {s.title}
-                </h2>
-              </div>
-              <p className="max-w-md text-[17px] text-muted md:self-end lg:px-[3rem]">
-                {s.body}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Materials */}
-      <section className="mt-24 md:mt-[9rem]">
-        <p className="label mb-8 text-muted">(Materials)</p>
-        <ul className="grid gap-5 md:grid-cols-3 md:gap-[1.25rem]">
-          {MATERIALS.map((m) => {
-            const piece = PRODUCTS.find((p) => p.slug === m.piece)!;
-            return (
-              <li key={m.name} className="sd-rise" style={{ ["--i" as string]: MATERIALS.indexOf(m) }}>
-                <div className="group relative flex aspect-square items-center justify-center overflow-hidden spot rounded-[9px] border border-line transition-colors duration-500 hover:border-ink">
-                  <div
-                    className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                    style={{ width: `${artScale(piece) * 78}%` }}
-                  >
-                    <ProductArt product={piece} bare />
+        {/* Process: sticky image, scrolling steps */}
+        <section className="mt-24 grid gap-10 md:mt-[9rem] lg:grid-cols-[1fr_1.1fr] lg:gap-[1.25rem]">
+          <div className="lg:sticky lg:top-[8rem] lg:self-start">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[9px] border border-line lg:aspect-auto lg:h-[calc(100svh-12rem)]">
+              <img
+                src="/about/bed.webp"
+                alt="A made-to-order bed in a quiet bedroom"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+            <p className="label mt-3 text-muted">(From drawing to the room)</p>
+          </div>
+          <div>
+            <p className="label mb-8 border-t border-line pt-8 text-muted">(How we work)</p>
+            <ol>
+              {PROCESS.map((s) => (
+                <li key={s.n} className="sd-rise border-b border-line py-8 md:py-[3rem]">
+                  <div className="flex items-baseline gap-6">
+                    <span className="label text-muted">({s.n})</span>
+                    <h2 className="display text-[clamp(36px,4.6vw,6rem)]">{s.title}</h2>
                   </div>
-                </div>
-                <div className="mt-2.5 flex items-center justify-between gap-4 text-[18px] leading-[1.4]">
-                  <h3 className="font-light tracking-[-0.03em]">{m.name}</h3>
-                  <span
-                    aria-hidden
-                    className="h-4 w-4 rounded-full border border-line"
-                    style={{ background: MATERIAL_TONE[m.name] }}
+                  <p className="mt-4 max-w-md text-[17px] text-muted lg:ml-[3.2rem]">{s.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Materials: close-up crops */}
+        <section className="mt-24 md:mt-[9rem]">
+          <p className="label mb-8 text-muted">(Materials)</p>
+          <ul className="grid gap-8 md:grid-cols-3 md:gap-[1.25rem]">
+            {MATERIALS.map((m, i) => (
+              <li key={m.name} className="sd-rise" style={{ ["--i" as string]: i }}>
+                <div className="group relative aspect-[3/4] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 hover:border-ink">
+                  <img
+                    src={m.img}
+                    alt={`${m.name}, close up`}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.04]"
                   />
                 </div>
+                <h3 className="mt-3 text-[18px] font-light tracking-[-0.03em]">{m.name}</h3>
                 <p className="mt-1 max-w-sm text-[15px] text-muted">{m.note}</p>
               </li>
-            );
-          })}
-        </ul>
-      </section>
+            ))}
+          </ul>
+        </section>
 
-      {/* Collections */}
-      <section className="mt-24 md:mt-[9rem]">
-        <p className="label mb-8 border-t border-line pt-8 text-muted">
-          (Collections)
-        </p>
-        <ul>
-          {COLLECTIONS.map((c) => (
-            <li key={c.slug} className="border-b border-line">
-              <Link
-                href={`/collections?collection=${c.slug}`}
-                className="focus-ring group grid items-baseline gap-2 py-6 md:grid-cols-[1.25fr_1fr] md:gap-[1.25rem] md:py-[2rem]"
-              >
-                <span className="display flex items-center gap-5 text-[clamp(30px,4vw,5rem)] transition-transform duration-500 ease-out group-hover:translate-x-3">
-                  {c.name}
-                </span>
-                <span className="flex items-center justify-between gap-6 text-muted lg:px-[3rem]">
-                  <span className="max-w-xs text-[15px]">{c.description}</span>
-                  <span
-                    aria-hidden
-                    className="text-ink transition-transform duration-500 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+        {/* Visit */}
+        <section className="mt-24 grid items-end gap-10 md:mt-[9rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
+          <div className="sd-clip">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[9px] border border-line">
+              <img
+                src="/about/round-table.webp"
+                alt="A round dining table in the showroom"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+          </div>
+          <div className="lg:px-[3rem]">
+            <p className="label text-muted">(Visit)</p>
+            <h2 className="display mt-4 text-[clamp(32px,3.6vw,4.4rem)]">
+              See the pieces in a <span className="serif">real</span> room.
+            </h2>
+            <p className="mt-4 max-w-sm text-[15px] text-muted">
+              By appointment, with tea and no pressure. Bring a photo of your space.
+            </p>
+          </div>
+        </section>
 
-      {/* Closing */}
-      <section className="mt-24 pb-8 md:mt-[9rem]">
-        <p className="label text-muted">(Contact)</p>
-        <h2 className="display mt-6 max-w-[16ch] text-[clamp(44px,8vw,9rem)]">
-          Let’s talk about your home.
-        </h2>
-        <Link
-          href="/contact"
-          className="focus-ring mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
-        >
-          Get in touch <span aria-hidden>→</span>
-        </Link>
-      </section>
+        {/* Closing */}
+        <section className="mt-24 pb-8 md:mt-[9rem]">
+          <p className="label text-muted">(Contact)</p>
+          <h2 className="display mt-6 max-w-[16ch] text-[clamp(44px,8vw,9rem)]">
+            Let’s talk about your home.
+          </h2>
+          <Link
+            href="/contact"
+            className="focus-ring magnetic mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
+          >
+            Book a viewing <span aria-hidden className="pill-arrow">→</span>
+          </Link>
+        </section>
       </div>
     </>
   );

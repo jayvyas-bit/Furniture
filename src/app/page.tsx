@@ -1,125 +1,175 @@
 import Link from "next/link";
-import { BRAND, COLLECTIONS, PRODUCTS } from "@/lib/data";
-import { Words } from "@/components/Words";
-import { ProductTile } from "@/components/ProductTile";
+import { BRAND, COLLECTIONS, PRODUCTS, type Product } from "@/lib/data";
 
-const FEATURED = ["sela-sofa", "kora-sideboard", "dune-coffee-table", "tola-lounge-chair"];
+const bySlug = (s: string) => PRODUCTS.find((p) => p.slug === s)!;
+
+// Three pieces shown whole, staggered like a gallery wall.
+const SELECTED: { slug: string; offset: string }[] = [
+  { slug: "halden-sectional", offset: "" },
+  { slug: "kora-sideboard", offset: "md:mt-[7rem]" },
+  { slug: "dune-coffee-table", offset: "md:mt-[3rem]" },
+];
+
+// One tightly framed piece per collection.
+const COLLECTION_PIECE: Record<string, { slug: string; focus: string }> = {
+  "stone-walnut": { slug: "monte-side-table", focus: "50% 46%" },
+  "linen-walnut": { slug: "tola-lounge-chair", focus: "50% 60%" },
+  "walnut-studio": { slug: "arden-dining-table", focus: "50% 38%" },
+};
+
+function Photo({ p, className = "" }: { p: Product; className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={p.room!}
+      alt={`${p.name} in a styled room`}
+      loading="lazy"
+      className={`absolute inset-0 h-full w-full object-cover ${className}`}
+    />
+  );
+}
 
 export default function Home() {
-  const featured = FEATURED.map((s) => PRODUCTS.find((p) => p.slug === s)!);
+  const hero = bySlug("sela-sofa");
 
   return (
     <div className="px-5 pt-24 md:px-[1.25rem] md:pt-[8rem]">
-      {/* Hero */}
-      <section className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
-        <div>
-          <p className="label text-muted">({BRAND.tagline})</p>
-          <h1 className="display mt-6 text-[clamp(46px,7.4vw,9rem)]">
-            <span className="reveal-line">
-              <span>Furniture made</span>
-            </span>
-            <span className="reveal-line">
-              <span style={{ ["--d" as string]: "120ms" }}>for <span className="serif">your</span> home.</span>
-            </span>
-          </h1>
-        </div>
-        <div className="flex max-w-lg flex-col justify-end gap-8 lg:px-[3rem]">
-          <p className="text-[17px] text-muted">
-            Calm, sculptural pieces in solid walnut, honed stone and heavy
-            linen. Each one is made to order and adjusted to the room it is
-            going to.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/collections"
-              className="focus-ring magnetic inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
-            >
-              Explore the collection <span aria-hidden className="pill-arrow">→</span>
-            </Link>
+      {/* Hero: headline left, one tall photograph right */}
+      <section className="grid gap-10 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[1.1fr_1fr] lg:gap-[1.25rem]">
+        <div className="flex flex-col justify-between gap-12 lg:pb-2">
+          <div>
+            <p className="label text-muted">({BRAND.tagline})</p>
+            <h1 className="display mt-6 text-[clamp(52px,8.4vw,10.5rem)] leading-[0.92]">
+              <span className="reveal-line">
+                <span>Furniture</span>
+              </span>
+              <span className="reveal-line">
+                <span style={{ ["--d" as string]: "120ms" }}>made for</span>
+              </span>
+              <span className="reveal-line">
+                <span style={{ ["--d" as string]: "240ms" }}>
+                  <span className="serif">your</span> home.
+                </span>
+              </span>
+            </h1>
+          </div>
+          <div className="flex max-w-md flex-col gap-8">
+            <p className="text-[17px] text-muted">
+              Calm, sculptural pieces in solid walnut, honed stone and heavy
+              linen. Each one is made to order and adjusted to the room it is
+              going to.
+            </p>
+            <div>
+              <Link
+                href="/collections"
+                className="focus-ring magnetic inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
+              >
+                Explore the collection <span aria-hidden className="pill-arrow">→</span>
+              </Link>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* Photo */}
-      <section className="mt-14 md:mt-[4rem] sd-clip">
         <Link
-          href="/products/sela-sofa"
-          className="focus-ring sd-parent group relative block w-full aspect-[4/5] overflow-hidden spot rounded-[9px] border border-line transition-colors duration-500 hover:border-ink sm:aspect-[4/3] lg:aspect-[16/8] lg:max-h-[calc(100svh-7rem)]"
-          aria-label="Sela Sofa, Linen and Walnut"
+          href={`/products/${hero.slug}`}
+          aria-label={`${hero.name}, ${hero.materials.join(" and ")}`}
+          className="focus-ring group relative block aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 hover:border-ink lg:aspect-auto"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/products/rooms/sela-sofa.webp"
-            alt="The Sela Sofa in linen and walnut, in a softly lit room"
-            className="sd-par absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover object-[50%_55%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
-          <span className="absolute bottom-3 right-3 flex h-9 translate-y-2 items-center gap-2 rounded-[3px] bg-ink px-3 text-[12px] font-medium text-paper opacity-0 transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100">
-            explore
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden>
-              <path d="M2 10 10 2M4 2h6v6" />
-            </svg>
+          <Photo p={hero} className="transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.03]" />
+          <span className="absolute bottom-4 left-4 text-[13px] text-white">
+            <span className="rounded-full bg-black/35 px-3 py-1.5 backdrop-blur-sm">
+              <span className="text-[#e8c9a0]">(New)</span> {hero.name}
+            </span>
           </span>
         </Link>
-        <p className="label mt-3 text-muted"><span className="text-bronze">(New)</span> Sela Sofa, Linen &amp; Walnut</p>
       </section>
 
-      {/* Statement */}
-      <section className="mt-24 grid gap-8 md:mt-[9rem] lg:grid-cols-[1.25fr_1fr] lg:gap-[1.25rem]">
-        <p className="label text-muted">(Philosophy)</p>
-        <p className="display sd-words text-[clamp(28px,3.4vw,4rem)] leading-[1.05] lg:px-[3rem]">
-          <Words text="Fewer, better things. Pieces that are quiet in shape, generous in scale and honest about how they are made." />
-        </p>
-      </section>
-
-      {/* Featured */}
-      <section className="mt-24 md:mt-[9rem]">
-        <div className="sd-rise mb-8 flex items-baseline justify-between border-t border-line pt-8">
-          <p className="label text-muted">(Selected pieces)</p>
-          <Link href="/collections" className="focus-ring label u-link">
-            View all →
-          </Link>
-        </div>
-        <ul className="grid grid-cols-1 gap-5 min-[540px]:grid-cols-2 lg:grid-cols-4 lg:gap-[1.25rem]">
-          {featured.map((p, i) => (
-            <li key={p.slug} className="sd-rise" style={{ ["--i" as string]: i }}>
-              <ProductTile product={p} />
+      {/* Facts: quiet and factual */}
+      <section className="mt-20 md:mt-[7rem]">
+        <ul className="sd-rise grid grid-cols-2 gap-y-8 border-t border-line pt-8 md:grid-cols-4 md:gap-[1.25rem]">
+          {[
+            ["Made to order", "Every piece, by hand"],
+            ["8 to 12 weeks", "From drawing to delivery"],
+            ["Three materials", "Walnut, stone and linen"],
+            ["Placed in your home", "Delivered and set by us"],
+          ].map(([a, b]) => (
+            <li key={a}>
+              <p className="display text-[clamp(22px,2.2vw,2.6rem)]">{a}</p>
+              <p className="label mt-2 text-muted">({b})</p>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* Collections */}
+      {/* Selected pieces: three whole rooms, staggered */}
       <section className="mt-24 md:mt-[9rem]">
-        <p className="sd-rise label mb-8 border-t border-line pt-8 text-muted">(Collections)</p>
-        <ul>
-          {COLLECTIONS.map((c) => (
-            <li key={c.slug} className="sd-rise border-b border-line first:border-t-0">
-              <Link
-                href={`/collections?collection=${c.slug}`}
-                className="focus-ring group grid items-baseline gap-2 py-6 md:grid-cols-[1.25fr_1fr] md:gap-[1.25rem] md:py-[2rem]"
-              >
-                <span className="display text-[clamp(30px,4vw,5rem)] transition-transform duration-500 ease-out group-hover:translate-x-3">
-                  {c.name}
-                </span>
-                <span className="flex items-center justify-between gap-6 text-muted lg:px-[3rem]">
-                  <span className="max-w-xs text-[15px]">{c.description}</span>
-                  <span aria-hidden className="text-ink transition-transform duration-500 group-hover:translate-x-1">→</span>
-                </span>
-              </Link>
-            </li>
-          ))}
+        <div className="sd-rise mb-10 flex items-baseline justify-between">
+          <p className="label text-muted">(Selected pieces)</p>
+          <p className="label text-muted">03</p>
+        </div>
+        <ul className="grid gap-10 md:grid-cols-3 md:gap-[1.25rem]">
+          {SELECTED.map(({ slug, offset }, i) => {
+            const p = bySlug(slug);
+            return (
+              <li key={slug} className={`sd-rise ${offset}`} style={{ ["--i" as string]: i }}>
+                <Link href={`/products/${p.slug}`} className="focus-ring group block">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
+                    <Photo p={p} className="transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.03]" />
+                  </div>
+                  <div className="mt-3 flex items-baseline justify-between gap-4 text-[18px] leading-[1.4]">
+                    <h2 className="font-light tracking-[-0.03em]">{p.name}</h2>
+                    <span className="label u-link">View →</span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Collections: one detail per family */}
+      <section className="mt-24 md:mt-[9rem]">
+        <p className="sd-rise label mb-10 border-t border-line pt-8 text-muted">(Collections)</p>
+        <ul className="grid gap-10 md:grid-cols-3 md:gap-[1.25rem]">
+          {COLLECTIONS.map((c, i) => {
+            const pick = COLLECTION_PIECE[c.slug];
+            const p = bySlug(pick.slug);
+            return (
+              <li key={c.slug} className="sd-rise" style={{ ["--i" as string]: i }}>
+                <Link href={`/collections?collection=${c.slug}`} className="focus-ring group block">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-[9px] border border-line transition-colors duration-500 group-hover:border-ink">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.room!}
+                      alt={`${c.name}: ${p.name}`}
+                      loading="lazy"
+                      style={{ objectPosition: pick.focus }}
+                      className="absolute inset-0 h-full w-full scale-[1.5] object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-[1.58]"
+                    />
+                  </div>
+                  <div className="mt-4 flex items-start justify-between gap-6">
+                    <div>
+                      <h2 className="display text-[clamp(28px,2.8vw,3.4rem)]">{c.name}</h2>
+                      <p className="mt-2 max-w-[22ch] text-[15px] text-muted">{c.description}</p>
+                    </div>
+                    <span aria-hidden className="mt-2 transition-transform duration-500 group-hover:translate-x-1">→</span>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
       {/* Closing */}
       <section className="mt-24 pb-8 md:mt-[9rem]">
         <p className="label text-muted">(Contact)</p>
-        <h2 className="sd-rise display mt-6 max-w-[16ch] text-[clamp(44px,8vw,9rem)]">
-          Let’s talk about <span className="serif">your</span> home.
+        <h2 className="sd-rise display mt-6 max-w-[14ch] text-[clamp(44px,8vw,9rem)]">
+          Tell us about <span className="serif">your</span> room.
         </h2>
         <Link
           href="/contact"
-          className="focus-ring mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
+          className="focus-ring magnetic mt-10 inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-[15px] text-paper transition hover:opacity-85"
         >
           Get in touch <span aria-hidden className="pill-arrow">→</span>
         </Link>

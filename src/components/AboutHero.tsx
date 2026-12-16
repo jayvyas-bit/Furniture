@@ -12,7 +12,7 @@ const LEAVES: [number, number, number, number, number][] = [
 
 export function AboutHero() {
   const chair = PRODUCTS.find((p) => p.slug === "tola-lounge-chair")!;
-  const card = PRODUCTS.find((p) => p.slug === "sela-sofa")!;
+  const card = PRODUCTS.find((p) => p.slug === "dune-coffee-table")!;
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="about-hero-title">
