@@ -17,7 +17,7 @@ export function AboutHero() {
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="about-hero-title">
       {/* Dappled light */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[55%] opacity-[0.11]" style={{ filter: "blur(1.6rem)" }}>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[55%] opacity-[0.15]" style={{ filter: "blur(2.2rem)" }}>
         {LEAVES.map(([x, y, size, rot, d], i) => (
           <span
             key={i}
@@ -25,8 +25,8 @@ export function AboutHero() {
             style={{
               left: `${x}%`,
               top: `${y}%`,
-              width: `${size}rem`,
-              height: `${size * 0.55}rem`,
+              width: `${size * 1.3}rem`,
+              height: `${size * 0.7}rem`,
               borderRadius: "0 100% 0 100%",
               rotate: `${rot}deg`,
               animationDelay: `-${d * 3}s`,
@@ -36,17 +36,17 @@ export function AboutHero() {
       </div>
 
       {/* Wordmark, with the chair standing in front of it */}
-      <div className="relative flex flex-1 items-center justify-center px-5 pt-24 pb-[36vh] md:pt-0 md:pb-[28vh]">
+      <div className="relative flex flex-1 items-center justify-center px-5 pt-24 pb-[22vh] md:pt-0 md:pb-[20vh]">
         <p
           aria-hidden
-          className="reveal-line display select-none text-[clamp(72px,21vw,32rem)] leading-[0.82] tracking-[-0.06em]"
+          className="reveal-line display select-none text-[24vw] md:text-[clamp(72px,21vw,32rem)] leading-[0.82] tracking-[-0.06em]"
         >
           <span>{BRAND.name}</span>
         </p>
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center">
-        <div className="reveal-card relative z-10 -mb-[1px] w-[58vw] max-w-[44rem] md:w-[30vw]" style={{ ["--d" as string]: "250ms" }}>
+        <div className="reveal-card relative z-10 -mb-[1.2rem] w-[66vw] md:-mb-[2.2rem] md:w-[38vw]" style={{ ["--d" as string]: "250ms" }}>
           <img
             aria-hidden
             alt=""
@@ -71,7 +71,7 @@ export function AboutHero() {
       </div>
 
       {/* Bottom left: line + scroll cue */}
-      <div className="absolute bottom-6 left-5 z-20 w-[min(15rem,60vw)] md:bottom-[2rem] md:left-[1.25rem] md:w-[16rem]">
+      <div className="absolute left-5 top-24 z-20 md:top-auto w-[min(16rem,60vw)] md:bottom-[2rem] md:left-[1.25rem] md:w-[19rem]">
         <h1 id="about-hero-title" className="text-[1.6rem] font-light leading-[1.1] tracking-[-0.03em] md:text-[1.75rem]">
           Made slowly, to be kept.
         </h1>
